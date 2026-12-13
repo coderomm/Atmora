@@ -299,7 +299,7 @@ final class SnowView: MTKView, MTKViewDelegate {
 
     init(frame: CGRect, screen: NSScreen, context: MetalContext) {
         self.screen = screen
-        scene = SnowScene(size: frame.size, topInset: screen.topInset)
+        scene = SnowScene(size: frame.size, topInset: 0)   // the weather covers the menu bar too
         super.init(frame: frame, device: context.device)
         colorPixelFormat = MetalContext.pixelFormat
         clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 0)
@@ -360,7 +360,7 @@ final class SnowView: MTKView, MTKViewDelegate {
         var t0 = CACurrentMediaTime()
         tracker.pollIfNeeded(now: now)
         stage("poll", &t0)
-        scene.resize(to: bounds.size, topInset: screen.topInset)
+        scene.resize(to: bounds.size, topInset: 0)   // the weather covers the menu bar too
 
         // The pointer, in this screen's local coordinates (top-left, y down).
         let m = NSEvent.mouseLocation
