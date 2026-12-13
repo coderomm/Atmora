@@ -8,6 +8,9 @@ cd "$(dirname "$0")"
 # that out, so a release build always needs a real key.
 FLAGS=()
 if [[ "${RELEASE:-0}" != "1" ]]; then FLAGS=(-Xswiftc -DDEV_UNLOCK); fi
+# DODO_TEST=1: Dodo test mode (test servers and test products). It also leaves out the
+# developer unlock, so the licence flow can be tried for real.
+if [[ "${DODO_TEST:-0}" == "1" ]]; then FLAGS=(-Xswiftc -DDODO_TEST); fi
 
 # One build per architecture (a combined --arch build needs Xcode), joined with lipo.
 swift build -c release --triple arm64-apple-macosx14.0 "${FLAGS[@]}"

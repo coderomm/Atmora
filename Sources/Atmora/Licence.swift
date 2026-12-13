@@ -7,8 +7,17 @@ import SwiftUI
 /// now and then, and deactivated to move it to another Mac. Free updates within the major version
 /// bought: this version's products (Info.plist AtmoraPlans) are the only ones that unlock it.
 enum DodoLicence {
+    /// Test builds (DODO_TEST=1 ./build.sh) use Dodo's test mode: test servers, test checkout
+    /// and the AtmoraPlansTest products. Everything else uses live mode and AtmoraPlans.
+    #if DODO_TEST
+    static let testMode = true
+    static let api = URL(string: "https://test.dodopayments.com")!
+    static let checkout = "https://test.checkout.dodopayments.com/buy/"
+    #else
+    static let testMode = false
     static let api = URL(string: "https://live.dodopayments.com")!
     static let checkout = "https://checkout.dodopayments.com/buy/"
+    #endif
 
     struct Plan: Identifiable, Hashable {
         let name: String        // "1 Mac", "3 Macs", "5 Macs", "Unlimited"
@@ -19,7 +28,7 @@ enum DodoLicence {
 
     /// Info.plist AtmoraPlans: [{name, product, price}], in order.
     static var plans: [Plan] {
-        let raw = Bundle.main.object(forInfoDictionaryKey: "AtmoraPlans") as? [[String: String]] ?? []
+        let raw = Bundle.main.object(forInfoDictionaryKey: testMode ? "AtmoraPlansTest" : "AtmoraPlans") as? [[String: String]] ?? []
         return raw.map { d in
             let pid = d["product"] ?? ""
             return Plan(name: d["name"] ?? "", product: pid.hasPrefix("pdt_") ? pid : nil, price: d["price"] ?? "")

@@ -37,6 +37,41 @@
 			<string>REPLACE-pdt-unlimited</string>
 		</dict>
 	</array>
+	<key>AtmoraPlansTest</key>
+	<array>
+		<dict>
+			<key>name</key>
+			<string>1 Mac</string>
+			<key>price</key>
+			<string>$15</string>
+			<key>product</key>
+			<string>pdt_0Ntzf5zkYkkYwEv0d1Tio</string>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>3 Macs</string>
+			<key>price</key>
+			<string>$37</string>
+			<key>product</key>
+			<string>pdt_0Ntzf61GEZc2hJjtAmEvj</string>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>5 Macs</string>
+			<key>price</key>
+			<string>$57</string>
+			<key>product</key>
+			<string>pdt_0Ntzf625ZX9I9aIx5UCJw</string>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Unlimited</string>
+			<key>price</key>
+			<string>$99</string>
+			<key>product</key>
+			<string>pdt_0Ntzf63FMimQQDvxWpTI2</string>
+		</dict>
+	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>

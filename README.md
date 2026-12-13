@@ -21,7 +21,9 @@ deactivate on `https://live.dodopayments.com`). Pay once for 1, 3 or 5 Macs, or 
 updates within the major version bought. Set the plans in `Info.plist` → `AtmoraPlans` (name,
 `pdt_…` product id, display price). The key and this Mac's instance id are
 kept in the Keychain; the app checks at launch and daily, and only a clear "not valid" locks it.
-Developer builds (without `RELEASE=1`) unlock without a key.
+Developer builds (without `RELEASE=1`) unlock without a key. `DODO_TEST=1 ./build.sh` builds
+against Dodo's test mode (test servers, checkout and the `AtmoraPlansTest` products) with the
+licence required, for trying the purchase and unlock flow with test cards.
 
 ## Updates
 
