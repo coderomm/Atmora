@@ -22,20 +22,20 @@ enum WeatherEffect: String, CaseIterable, Identifiable {
     }
     var blurb: String {
         switch self {
-        case .snow: return "Falls at three depths and piles up on your windows and the Dock."
-        case .blizzard: return "Heavy snow flying sideways in strong gusts, with fog over the wallpaper (never over your windows)"
-        case .rain: return "Streaks down and splashes on window tops and the Dock."
-        case .sakura: return "Cherry blossom petals flutter down and rest on your windows."
-        case .leaves: return "Autumn leaves flutter and tumble, and gather on the Dock."
-        case .fireworks: return "Shells rise, burst into stars and fade to embers."
-        case .fireflies: return "Drift low over the screen, flashing now and then."
-        case .starfall: return "Meteors streak across the sky and burst on your windows."
-        case .aurora: return "Curtains of light ripple behind your windows."
+        case .snow: return "Falls near and far, and settles on your windows and the Dock."
+        case .blizzard: return "Thick snow driven sideways by strong gusts, with fog over the wallpaper (never over windows)"
+        case .rain: return "Pours down and splashes on window tops and the Dock."
+        case .sakura: return "Cherry blossom drifts down and settles on your windows."
+        case .leaves: return "Autumn leaves twirl down and gather on the Dock."
+        case .fireworks: return "Rockets climb, open into stars and fade to glowing embers."
+        case .fireflies: return "Float low across the screen, glowing on and off."
+        case .starfall: return "Shooting stars cross the sky and burst on your windows."
+        case .aurora: return "The northern lights ripple behind your windows."
         }
     }
 }
 
-/// "Snow over windows: Over what you read and type: none, a few faint flakes, or all of it"
+/// "Snow in front of windows: In front of what you read and type: none, a light sprinkle, or the full snowfall"
 enum SnowOverWindows: String, CaseIterable, Identifiable {
     case none, few, all
     var id: String { rawValue }
@@ -55,31 +55,31 @@ final class Settings: ObservableObject {
 
     @Published var enabled: Bool { didSet { d.set(enabled, forKey: "enabled") } }
     @Published var effect: WeatherEffect { didSet { d.set(effect.rawValue, forKey: "effect") } }
-    /// How many flakes fall, 0.1…1 (range; default 0.35).
+    /// How much snow, 0.1…1 (range; default 0.35).
     @Published var amount: Double { didSet { d.set(amount, forKey: "amount") } }
-    /// How fast the flakes fall, 0.5…2 (default 1).
+    /// Falling speed, 0.5…2 (default 1).
     @Published var speed: Double { didSet { d.set(speed, forKey: "speed") } }
-    /// Blows the snow sideways, −1 (left) … 1 (right).
+    /// Pushes the snow sideways, −1 (left) … 1 (right).
     @Published var wind: Double { didSet { d.set(wind, forKey: "wind") } }
-    /// Settles on window tops, the Dock and the bottom of the screen.
+    /// Builds up on window tops, the Dock and the bottom of the screen.
     @Published var piles: Bool { didSet { d.set(piles, forKey: "piles") } }
     /// How deep it gets on the Dock and the bottom of the screen, 6…60 pt (default 60).
     @Published var depth: Double { didSet { d.set(depth, forKey: "pileHeight") } }
-    /// Bigger flakes and twice as many.
+    /// Twice the snow, in larger flakes.
     @Published var bigFlakes: Bool { didSet { d.set(bigFlakes, forKey: "bigFlakes") } }
     @Published var overWindows: SnowOverWindows { didSet { d.set(overWindows.rawValue, forKey: "overWindows") } }
     /// Snow melts on window tops and the Dock instead of piling up.
     @Published var keepWindowsClear: Bool { didSet { d.set(keepWindowsClear, forKey: "keepWindowsClear") } }
-    /// "Play with snow": roll snowballs, throw them, build snowmen. Off: every click goes to your apps.
+    /// "Play with snow": roll snowballs, throw them, build snowmen. Off: clicks always go to your apps.
     @Published var playWithSnow: Bool { didSet { d.set(playWithSnow, forKey: "playWithSnow") } }
-    /// "Snowmen build themselves": leave the snow alone and one appears in the drift.
+    /// "Snowmen appear on their own": leave the snow alone and one appears in the drift.
     /// "The fox stays": it lives along the bottom of your screen instead of visiting now and then.
     @Published var foxStays: Bool { didSet { d.set(foxStays, forKey: "foxStays") } }
-    /// "Your name for Santa's letters" (empty: "Dear friend"). Stays on this Mac.
+    /// "What Santa should call you" (empty: "Dear friend"). Stays on this Mac.
     @Published var santaName: String { didSet { d.set(santaName, forKey: "santaName") } }
-    /// "Keep a copy of my wishes on this Mac" (off: a wish is gone once sent to Santa).
+    /// "Save my wishes on this Mac" (off: a wish is gone once sent to Santa).
     @Published var keepWishes: Bool { didSet { d.set(keepWishes, forKey: "keepWishes") } }
-    /// Santa flies by every few hours; a gift once a day. "Any time of year" or from 1 December.
+    /// Santa flies by every few hours; a gift once a day. "All year round" or from 1 December.
     @Published var santaVisits: Bool { didSet { d.set(santaVisits, forKey: "santaVisits") } }
     @Published var santaAnyTime: Bool { didSet { d.set(santaAnyTime, forKey: "santaAnyTime") } }
     /// Fairy lights strung along the tops of your windows.
@@ -88,30 +88,30 @@ final class Settings: ObservableObject {
     @Published var hasOnboarded: Bool { didSet { d.set(hasOnboarded, forKey: "hasOnboarded") } }
     @Published var selfBuildSnowmen: Bool { didSet { d.set(selfBuildSnowmen, forKey: "selfBuildSnowmen") } }
     @Published var hideOverFullScreen: Bool { didSet { d.set(hideOverFullScreen, forKey: "hideOverFullScreen") } }
-    /// Rain: "From drizzle to downpour" (default 0.7).
+    /// Rain: "Light drizzle to heavy rain" (default 0.7).
     @Published var rainAmount: Double { didSet { d.set(rainAmount, forKey: "rainAmount") } }
-    /// "A distant flash now and then" (default on, off with Reduce Motion).
+    /// "An occasional far-off flash" (default on, off with Reduce Motion).
     @Published var lightning: Bool { didSet { d.set(lightning, forKey: "lightning") } }
-    /// Sakura: "A few, or a blizzard of blossom" (default 0.7). Leaves (default 0.7).
+    /// Sakura: "From a few petals to a flurry" (default 0.7). Leaves (default 0.7).
     @Published var sakuraAmount: Double { didSet { d.set(sakuraAmount, forKey: "sakuraAmount") } }
     @Published var leavesAmount: Double { didSet { d.set(leavesAmount, forKey: "leavesAmount") } }
-    /// Fireworks: "How often the show launches" (default 0.6); "Shells go up by themselves";
-    /// "Click the desktop to launch"; "A 60-second show at midnight on 1 January".
+    /// Fireworks: "How often the show starts" (default 0.6); "Fireworks go up on their own";
+    /// "Click the desktop to set one off"; "A one-minute show at midnight on New Year's Day".
     @Published var fireworksAmount: Double { didSet { d.set(fireworksAmount, forKey: "fireworksAmount") } }
     @Published var fireworksShow: Bool { didSet { d.set(fireworksShow, forKey: "fireworksShow") } }
     @Published var clickToLaunch: Bool { didSet { d.set(clickToLaunch, forKey: "clickToLaunch") } }
     @Published var newYearShow: Bool { didSet { d.set(newYearShow, forKey: "newYearShow") } }
-    /// Fireflies: "How many glow at once" (default 0.7).
+    /// Fireflies: "How many at a time" (default 0.7).
     @Published var firefliesAmount: Double { didSet { d.set(firefliesAmount, forKey: "firefliesAmount") } }
-    /// Starfall: "How often one falls" (0.7); twinkling stars (on); "Click to call a meteor" (off).
+    /// Starfall: "How often they appear" (0.7); twinkling stars (on); "Click for a shooting star" (off).
     @Published var starfallAmount: Double { didSet { d.set(starfallAmount, forKey: "starfallAmount") } }
     @Published var starfallStars: Bool { didSet { d.set(starfallStars, forKey: "starfallStars") } }
     @Published var clickForMeteor: Bool { didSet { d.set(clickForMeteor, forKey: "clickForMeteor") } }
-    /// Aurora: "From faint glow to vivid curtains" (default 0.8).
+    /// Aurora: "Soft glow to bright, dancing light" (default 0.8).
     @Published var auroraBrightness: Double { didSet { d.set(auroraBrightness, forKey: "auroraBrightness") } }
-    /// "A gentle snowfall in front of the lights".
+    /// "Light snow falling in front of the lights".
     @Published var auroraSnow: Bool { didSet { d.set(auroraSnow, forKey: "auroraSnow") } }
-    /// "Darkens the top of your wallpaper so the lights show on any picture".
+    /// "Shades the top of your wallpaper so the lights stand out on any picture".
     @Published var auroraNightSky: Bool { didSet { d.set(auroraNightSky, forKey: "auroraNightSky") } }
     /// Display IDs the user switched off.
     @Published var disabledScreens: Set<UInt32> { didSet { d.set(Array(disabledScreens), forKey: "disabledScreens") } }

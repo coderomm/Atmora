@@ -16,10 +16,10 @@ final class TipsController {
     }
 
     static let text: [Tip: String] = [
-        .snowball: "Press on the snow and roll it along to make it bigger. Flick to throw it!",
-        .snowman: "Stack three snowballs, biggest at the bottom, and watch your snowman come to life.",
-        .fox: "Click to pet it. Hold and rub for more hearts.",
-        .panel: "Click me any time for snowmen, the fox, Santa and Settings.",
+        .snowball: "Hold on the snow and roll it to grow a snowball. Flick to send it flying.",
+        .snowman: "Pile three snowballs, largest first, and your snowman wakes up.",
+        .fox: "Give it a pat. Keep stroking and the hearts keep coming.",
+        .panel: "Snowmen, the fox, Santa and Settings all live here, up in the menu bar.",
     ]
 
     func start() {
@@ -72,7 +72,7 @@ enum MoveToApplications {
         let dst = URL(fileURLWithPath: "/Applications").appendingPathComponent(src.lastPathComponent)
         let alert = NSAlert()
         alert.messageText = "Move Atmora to Applications?"
-        alert.informativeText = "Right now it's running from your download. In Applications it keeps working on its own, starts with your Mac and stays up to date."
+        alert.informativeText = "Atmora is running from your Downloads folder. Move it to Applications so it opens with your Mac and keeps itself up to date."
         alert.addButton(withTitle: "Move to Applications"); alert.addButton(withTitle: "Not now")
         guard alert.runModal() == .alertFirstButtonReturn else { return }
         do {
@@ -81,7 +81,7 @@ enum MoveToApplications {
             }
             try FileManager.default.copyItem(at: src, to: dst)
         } catch {
-            let a = NSAlert(); a.messageText = "Atmora couldn't copy itself into Applications."
+            let a = NSAlert(); a.messageText = "Atmora couldn't move itself to Applications."
             a.informativeText = "Drag Atmora onto the Applications folder, then open it from there."; a.runModal()
             return
         }

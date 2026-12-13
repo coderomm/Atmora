@@ -24,7 +24,7 @@ final class Updater: NSObject {
     func checkForUpdates() {
         guard let c = controller else {
             let a = NSAlert()
-            a.messageText = feedConfigured ? "Move Atmora into your Applications folder, and it will keep itself up to date quietly."
+            a.messageText = feedConfigured ? "Put Atmora in your Applications folder and it will quietly keep itself up to date."
                                            : "Updates aren't set up in this build yet."
             a.runModal(); return
         }

@@ -1,7 +1,7 @@
 import Foundation
 import simd
 
-/// Fireflies : "Drift low over the screen, flashing now and then. Keep the
+/// Fireflies : "Float low across the screen, glowing on and off. Keep the
 /// pointer still for a moment: the fireflies gather round it, then slowly start flashing
 /// together." Fields (x, y, vx, vy, depth, doubleFlash, basePeriod, period,
 /// clock, seed, circleRadius, circleAngle, glow; stillTime, sharedClock, gathering); the

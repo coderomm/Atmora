@@ -35,8 +35,8 @@ struct PlayWorld {
     var spray: (Double, Double, Double, Double, Int) -> Void
 }
 
-/// Snow play ("Hold on the snow and drag: a snowball grows as it rolls. Let go while moving and
-/// it flies, then splats on a window. Stack three snowballs, big to small, for a snowman.")
+/// Snow play ("Press on the snow and drag. The snowball grows as it rolls. Let go while moving and
+/// it flies, then splats on a window. Three snowballs, largest at the bottom, make a snowman.")
 /// Simulation's ball code:
 ///  - grab zones (snow ≥ 3 pt deep, from 4 pt above its top down to the surface)
 ///    and (within radius + 4 of a ball);
@@ -1024,7 +1024,7 @@ extension SnowPlay {
         return best
     }
 
-    /// "A slingshot pops up from the snow" / "The slingshot sinks back into the snow".
+    /// "A slingshot pops up from the snow" / "Puts the slingshot away under the snow".
     func toggleSlingshot(world w: PlayWorld) {
         if var s = slingshot, s.phase != 2 {
             cancel()
@@ -1090,7 +1090,7 @@ extension SnowPlay {
 
     // MARK: Snowplough
 
-    /// "Send the snowplough to clear the Dock and the bottom of the screen": it
+    /// "The snowplough clears the Dock and the bottom of your screen": it
     /// comes in 46 pt beyond the right edge, driving left at 140 pt/s.
     func sendPlough(world w: PlayWorld) {
         guard plough == nil else { return }
@@ -1213,7 +1213,7 @@ struct SavedSnowman: Codable {
 }
 
 extension SnowPlay {
-    /// "Snowmen build themselves: leave the snow alone and one appears in the drift"
+    /// "Snowmen appear on their own: leave the snow alone and one appears in the drift"
     ///: after 600 s with no play (Simulation.selfBuildIdleSeconds),
     /// with fewer than five snowmen, a 0.4 chance (selfBuildChance) at each check. A small ball
     /// (radius 6) rolls 30–120 pt along the deepest drift towards the side with more room,
@@ -1333,7 +1333,7 @@ extension SnowPlay {
         selfBuild = nil
     }
 
-    /// "Three snowmen hop in from the edge (up to five in all)": radii r, 0.72 r,
+    /// "Three snowmen wander in from the side (five at most)": radii r, 0.72 r,
     /// 0.5 r, starting 12 pt beyond the edge and hopping in along the bottom.
     func sendSnowmen(world w: PlayWorld) {
         lastPlay = clock
@@ -1456,8 +1456,8 @@ struct FoxRig {
     }()
 }
 
-/// The fox : "Lives along the bottom of your screen: wanders, naps, shakes the
-/// trees, watches your pointer"; "Comes by to knock over a lonely snowman"; "Click the fox to
+/// The fox : "At home along the bottom of your screen: wanders, naps, shakes the
+/// trees, watches your pointer"; "Turns up to topple a snowman left on its own"; "Click the fox to
 /// pet it". States and pose choice ; walking gait and timings
 /// designed.
 struct Fox {
@@ -1512,7 +1512,7 @@ extension SnowPlay {
             .min { max($0.born, touched[$0.id] ?? 0) < max($1.born, touched[$1.id] ?? 0) }?.id
     }
 
-    /// "Send the fox now": it comes for the lonely snowman if there is one, else just to visit.
+    /// "Call the fox": it comes for the lonely snowman if there is one, else just to visit.
     func sendFox(world w: PlayWorld) {
         guard fox == nil else { return }
         let target = loneliestSnowman(olderThan: 0)

@@ -22,9 +22,9 @@ private struct WeatherPage: View {
         Form {
             Section {
                 Toggle("Atmora", isOn: $s.enabled)
-                Text("Switch everything off without quitting").font(.caption).foregroundStyle(.secondary)
+                Text("Turn all the weather off without quitting").font(.caption).foregroundStyle(.secondary)
             }
-            Section("What falls or flies across your screen") {
+            Section("Today's weather on your screen") {
                 Picker("Effect", selection: $s.effect) {
                     ForEach(WeatherEffect.allCases) { Text($0.title).tag($0) }
                 }
@@ -32,114 +32,114 @@ private struct WeatherPage: View {
                 Text(s.effect.blurb).font(.caption).foregroundStyle(.secondary)
             }
             Section("Snow") {
-                LabeledSlider("How many flakes fall", value: $s.amount, range: 0.1...1)
-                LabeledSlider("How fast the flakes fall", value: $s.speed, range: 0.5...2)
-                LabeledSlider("Blows the snow sideways (\u{2190} \u{2192})", value: $s.wind, range: -1...1)
-                Toggle("Bigger flakes and twice as many", isOn: $s.bigFlakes)
-                Toggle("Settles on window tops, the Dock and the bottom of the screen", isOn: $s.piles)
+                LabeledSlider("How much snow", value: $s.amount, range: 0.1...1)
+                LabeledSlider("Falling speed", value: $s.speed, range: 0.5...2)
+                LabeledSlider("Pushes the snow sideways (\u{2190} \u{2192})", value: $s.wind, range: -1...1)
+                Toggle("Twice the snow, in larger flakes", isOn: $s.bigFlakes)
+                Toggle("Builds up on window tops, the Dock and the bottom of the screen", isOn: $s.piles)
                 if s.piles {
                     LabeledSlider("How deep it gets (\(Int(s.depth)) pt)", value: $s.depth, range: 6...60)
                     Text("On the Dock and the bottom of the screen; window tops stop at 30 pt. A bigger screen holds up to 1.5\u{00D7} as much.")
                         .font(.caption).foregroundStyle(.secondary)
                 }
-                Text("Resize a window and the snow slides off its ends; drag it fast and the snow flies.")
+                Text("Make a window smaller and snow slips off the sides. Shake it and the snow flies off.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             if s.effect == .rain {
                 Section("Rain") {
-                    LabeledSlider("From drizzle to downpour", value: $s.rainAmount, range: 0.1...1)
+                    LabeledSlider("Light drizzle to heavy rain", value: $s.rainAmount, range: 0.1...1)
                     Toggle("Lightning: a distant flash now and then", isOn: $s.lightning)
-                    Text("Lightning starts off when Reduce Motion is on.").font(.caption).foregroundStyle(.secondary)
+                    Text("With Reduce Motion on, lightning starts switched off.").font(.caption).foregroundStyle(.secondary)
                 }
             }
             if s.effect == .sakura {
                 Section("Sakura") {
-                    LabeledSlider("A few, or a blizzard of blossom", value: $s.sakuraAmount, range: 0.1...1)
-                    Text("Fling a window and its petals fly off.").font(.caption).foregroundStyle(.secondary)
+                    LabeledSlider("From a few petals to a flurry", value: $s.sakuraAmount, range: 0.1...1)
+                    Text("Shake a window and its petals scatter.").font(.caption).foregroundStyle(.secondary)
                 }
             }
             if s.effect == .leaves {
                 Section("Leaves") {
                     LabeledSlider("How many leaves fall", value: $s.leavesAmount, range: 0.1...1)
-                    Text("Sweep the pointer through fallen leaves to kick them up.").font(.caption).foregroundStyle(.secondary)
+                    Text("Run the pointer through fallen leaves to scatter them.").font(.caption).foregroundStyle(.secondary)
                 }
             }
             if s.effect == .fireworks {
                 Section("Fireworks") {
-                    LabeledSlider("How often the show launches", value: $s.fireworksAmount, range: 0.1...1)
-                    Toggle("Shells go up by themselves", isOn: $s.fireworksShow)
-                    Text("With the show off, fireworks go up only when you launch them.").font(.caption).foregroundStyle(.secondary)
-                    Toggle("Click the desktop to launch", isOn: $s.clickToLaunch)
-                    Text("A shell bursts where you click").font(.caption).foregroundStyle(.secondary)
+                    LabeledSlider("How often the show starts", value: $s.fireworksAmount, range: 0.1...1)
+                    Toggle("Fireworks go up on their own", isOn: $s.fireworksShow)
+                    Text("When the show is off, fireworks go up only when you set them off.").font(.caption).foregroundStyle(.secondary)
+                    Toggle("Click the desktop to set one off", isOn: $s.clickToLaunch)
+                    Text("A firework opens where you click").font(.caption).foregroundStyle(.secondary)
                     Toggle("New Year", isOn: $s.newYearShow)
-                    Text("A 60-second show at midnight on 1 January").font(.caption).foregroundStyle(.secondary)
+                    Text("A one-minute show at midnight on New Year's Day").font(.caption).foregroundStyle(.secondary)
                 }
             }
             if s.effect == .fireflies {
                 Section("Fireflies") {
-                    LabeledSlider("How many glow at once", value: $s.firefliesAmount, range: 0.1...1)
-                    Text("Rest your pointer: keep it still for a moment and the fireflies gather round it, then slowly start flashing together.")
+                    LabeledSlider("How many at a time", value: $s.firefliesAmount, range: 0.1...1)
+                    Text("Hold the pointer still: keep it still for a moment and the fireflies gather round it, then slowly start flashing together.")
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }
             if s.effect == .starfall {
                 Section("Starfall") {
-                    LabeledSlider("How often one falls", value: $s.starfallAmount, range: 0.1...1)
+                    LabeledSlider("How often they appear", value: $s.starfallAmount, range: 0.1...1)
                     Toggle("Stars", isOn: $s.starfallStars)
-                    Toggle("Click to call a meteor", isOn: $s.clickForMeteor)
-                    Text("Click the empty desktop and one streaks through").font(.caption).foregroundStyle(.secondary)
-                    Text("Over the desktop, never over your windows").font(.caption).foregroundStyle(.secondary)
+                    Toggle("Click for a shooting star", isOn: $s.clickForMeteor)
+                    Text("Click an empty part of the desktop and one flies past").font(.caption).foregroundStyle(.secondary)
+                    Text("Only over the desktop, never over windows").font(.caption).foregroundStyle(.secondary)
                 }
             }
             if s.effect == .aurora {
                 Section("Aurora") {
-                    LabeledSlider("From faint glow to vivid curtains", value: $s.auroraBrightness, range: 0.2...1)
-                    Toggle("A gentle snowfall in front of the lights", isOn: $s.auroraSnow)
+                    LabeledSlider("Soft glow to bright, dancing light", value: $s.auroraBrightness, range: 0.2...1)
+                    Toggle("Light snow falling in front of the lights", isOn: $s.auroraSnow)
                     Toggle("Night sky", isOn: $s.auroraNightSky)
-                    Text("Darkens the top of your wallpaper so the lights show on any picture")
+                    Text("Shades the top of your wallpaper so the lights stand out on any picture")
                         .font(.caption).foregroundStyle(.secondary)
                     Button("Make the lights surge") { OverlayController.shared.auroraSurge() }
-                    Text("Every half minute or so the lights surge brighter by themselves.")
+                    Text("About every thirty seconds the lights flare up on their own.")
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }
             Section("Licence") { LicenceView().padding(-20) }
             Section("Snow play") {
                 Toggle("Play with snow", isOn: $s.playWithSnow)
-                Text(s.playWithSnow ? "Roll a snowball by dragging on the snow; stack three, big to small."
-                                    : "Off: every click goes straight to your apps")
+                Text(s.playWithSnow ? "Drag on the snow to roll a snowball. Pile three, largest first."
+                                    : "Off: clicks always go straight to your apps")
                     .font(.caption).foregroundStyle(.secondary)
-                Toggle("Snowmen build themselves", isOn: $s.selfBuildSnowmen).disabled(!s.playWithSnow)
-                Text("Leave the snow alone and one appears in the drift")
+                Toggle("Snowmen appear on their own", isOn: $s.selfBuildSnowmen).disabled(!s.playWithSnow)
+                Text("Leave the snow be, and one rises from the drift")
                     .font(.caption).foregroundStyle(.secondary)
-                Toggle("The fox lives here", isOn: $s.foxStays).disabled(!s.playWithSnow)
-                Text(s.foxStays ? "Lives along the bottom of your screen: wanders, naps, watches your pointer"
-                                : "Visits now and then: it comes by to knock over a snowman left alone")
+                Toggle("The fox's home", isOn: $s.foxStays).disabled(!s.playWithSnow)
+                Text(s.foxStays ? "At home along the bottom of your screen: wanders, naps, watches your pointer"
+                                : "Drops by from time to time: it comes by to knock over a snowman left alone")
                     .font(.caption).foregroundStyle(.secondary)
             }
-            Section("Santa and the bells") {
+            Section("Santa's visits and the bells") {
                 Toggle("Santa visits", isOn: $s.santaVisits)
-                Text("Flies by every few hours; a gift once a day").font(.caption).foregroundStyle(.secondary)
-                Toggle("Any time of year", isOn: $s.santaAnyTime).disabled(!s.santaVisits)
-                Text(s.santaAnyTime ? "Not just 1 December onwards" : "Santa comes 1 December").font(.caption).foregroundStyle(.secondary)
-                TextField("Your name for Santa's letters", text: $s.santaName)
+                Text("Passes overhead every few hours, with one gift a day").font(.caption).foregroundStyle(.secondary)
+                Toggle("All year round", isOn: $s.santaAnyTime).disabled(!s.santaVisits)
+                Text(s.santaAnyTime ? "Every day, not only from 1 December onwards" : "Santa arrives on 1 December").font(.caption).foregroundStyle(.secondary)
+                TextField("What Santa should call you", text: $s.santaName)
                 Text("Santa's letters say \"Dear \(s.santaName.isEmpty ? "friend" : s.santaName)\". Stays on this Mac")
                     .font(.caption).foregroundStyle(.secondary)
-                Toggle("Keep a copy of my wishes on this Mac", isOn: $s.keepWishes)
-                Text("Off: a wish is gone once sent to Santa. Never sent anywhere").font(.caption).foregroundStyle(.secondary)
-                Toggle("Show Atmora on cards", isOn: $s.cardFooter)
+                Toggle("Save my wishes on this Mac", isOn: $s.keepWishes)
+                Text("Off: a wish disappears once Santa has it. It never leaves your Mac").font(.caption).foregroundStyle(.secondary)
+                Toggle("Add the Atmora name to cards", isOn: $s.cardFooter)
                 Toggle("Fairy lights", isOn: $s.fairyLights)
                 Text("Strung along the tops of your windows").font(.caption).foregroundStyle(.secondary)
             }
             Section("Windows") {
-                Picker("Snow over windows", selection: $s.overWindows) {
+                Picker("Snow in front of windows", selection: $s.overWindows) {
                     ForEach(SnowOverWindows.allCases) { Text($0.title).tag($0) }
                 }
-                Toggle("Keep windows clear", isOn: $s.keepWindowsClear)
-                Text("Snow melts on window tops and the Dock instead of piling up; the bottom of the screen still fills")
+                Toggle("No snow on windows", isOn: $s.keepWindowsClear)
+                Text("Snow melts away on window tops and the Dock. It still piles up along the bottom of the screen")
                     .font(.caption).foregroundStyle(.secondary)
             }
-            Button("Put this page's settings back to how they started") { s.resetSnowPage() }
+            Button("Reset this page to its defaults") { s.resetSnowPage() }
         }
         .formStyle(.grouped)
     }
@@ -177,8 +177,8 @@ private struct ScreensPage: View {
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section {
-                Toggle("Hide over full-screen apps", isOn: $s.hideOverFullScreen)
-                Text("Stays out of the way of videos, games and presentations").font(.caption).foregroundStyle(.secondary)
+                Toggle("Pause for full-screen apps", isOn: $s.hideOverFullScreen)
+                Text("Keeps clear of films, games and slides").font(.caption).foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)
@@ -190,13 +190,13 @@ private struct WallpaperPage: View {
     private let columns = [GridItem(.adaptive(minimum: 150), spacing: 12)]
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Sets it on every display, for this desktop. macOS also shows it on your lock screen. Your own wallpaper is kept so you can put it back.")
+            Text("Applies to every display on this desktop, and macOS uses it on the lock screen too. Your own wallpaper is saved, so you can switch back at any time.")
                 .font(.caption).foregroundStyle(.secondary)
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 12) {
                     ForEach(WallpaperManager.shared.wallpapers) { w in
                         Button {
-                            do { try WallpaperManager.shared.set(w); message = nil } catch { message = "Couldn't set the wallpaper." }
+                            do { try WallpaperManager.shared.set(w); message = nil } catch { message = "The wallpaper didn't change. Please try again." }
                         } label: {
                             VStack {
                                 if let t = w.thumbnail, let img = NSImage(contentsOf: t) {
@@ -207,13 +207,13 @@ private struct WallpaperPage: View {
                             }
                         }
                         .buttonStyle(.plain)
-                        .help("Use this wallpaper")
+                        .help("Set as wallpaper")
                     }
                 }
             }
             HStack {
-                Button("Restore my wallpaper") {
-                    do { try WallpaperManager.shared.restore(); message = nil } catch { message = "Couldn't set it on every display." }
+                Button("Put my own wallpaper back") {
+                    do { try WallpaperManager.shared.restore(); message = nil } catch { message = "Some displays kept their old wallpaper." }
                 }
                 if let message { Text(message).foregroundStyle(.red).font(.caption) }
             }
@@ -227,23 +227,23 @@ private struct GeneralPage: View {
     var body: some View {
         Form {
             Section {
-                Toggle("Start Atmora when you log in", isOn: $login)
+                Toggle("Open Atmora when you log in", isOn: $login)
                     .onChange(of: login) { _, on in LoginItem.set(on); login = LoginItem.isEnabled }
                 if LoginItem.needsApproval {
                     Button("Allow in System Settings") { SMAppServiceOpen.openLoginItems() }
                 }
-                LabeledContent("Turn Atmora on or off from any app", value: HotKey.displayString)
+                LabeledContent("Switch Atmora on or off from any app", value: HotKey.displayString)
             }
-            Section("Light on your battery") {
-                Text("Slows to 30 frames a second on battery and in Low Power Mode, and pauses over full-screen apps, the screen saver and sleep")
+            Section("Easy on the battery") {
+                Text("Drops to 30 frames a second on battery or in Low Power Mode. Pauses for full-screen apps, the screen saver and sleep")
                     .font(.caption).foregroundStyle(.secondary)
             }
-            Section("Private by design") {
+            Section("Nothing leaves your Mac") {
                 Text("Never reads your screen, window titles or keystrokes. Atmora sees where windows are, never what's in them.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section {
-                LabeledContent("The version on this Mac",
+                LabeledContent("Installed version",
                                value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "dev")
             }
         }

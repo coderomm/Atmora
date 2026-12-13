@@ -5,7 +5,7 @@ import simd
 /// launch physics, burst placement away from
 /// windows, shell weights and the colours. The burst patterns per shell type are
 /// from the burst function: counts, speeds, lifetimes, damping and gravity.
-/// "Shells rise, burst into stars and fade to embers."
+/// "Rockets climb, open into stars and fade to glowing embers."
 struct Fireworks {
     enum Shell: Int, CaseIterable { case peony, chrysanthemum, willow, palm, ring, crossette, crackle, strobe, pistil }
     static let weights: [Double] = [20, 16, 12, 8, 10, 10, 10, 7, 7]
@@ -55,10 +55,10 @@ struct Fireworks {
 
     var isActive: Bool { isOn || !sparks.isEmpty || !flashes.isEmpty || !smoke.isEmpty || !queue.isEmpty }
 
-    /// "A 60-second show at midnight on 1 January".
+    /// "A one-minute show at midnight on New Year's Day".
     mutating func startNewYearShow() { showRemaining = 60 }
 
-    /// "A shell bursts where you click".
+    /// "A firework opens where you click".
     mutating func launch(atX x: Double, y: Double, height: Double) { launchShell(toX: x, y: y, height: height) }
 
     mutating func step(dt: Double, wind: Double, width: Double, height: Double, topInset: Double,

@@ -61,11 +61,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         let toggle = NSMenuItem(title: "Atmora", action: #selector(toggleEnabled), keyEquivalent: "")
         toggle.state = s.enabled ? .on : .off
-        toggle.toolTip = "Turn Atmora on or off (\(HotKey.displayString))"
+        toggle.toolTip = "Switch Atmora on or off (\(HotKey.displayString))"
         menu.addItem(toggle)
         menu.addItem(.separator())
 
-        let header = NSMenuItem(title: "What falls or flies across your screen", action: nil, keyEquivalent: "")
+        let header = NSMenuItem(title: "Today's weather on your screen", action: nil, keyEquivalent: "")
         header.isEnabled = false
         menu.addItem(header)
         for e in WeatherEffect.allCases {
@@ -83,9 +83,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
         if s.playWithSnow {
             let oc = OverlayController.shared
-            let plough = NSMenuItem(title: oc.ploughDriving ? "Snowplough on its way" : "Send the Snowplough",
+            let plough = NSMenuItem(title: oc.ploughDriving ? "The snowplough is coming" : "Send the Snowplough",
                                     action: oc.ploughDriving ? nil : #selector(sendPlough), keyEquivalent: "")
-            plough.toolTip = "Send the snowplough to clear the Dock and the bottom of the screen"
+            plough.toolTip = "The snowplough clears the Dock and the bottom of your screen"
             menu.addItem(plough)
             menu.addItem(NSMenuItem(title: "Send Snowmen", action: #selector(sendSnowmen), keyEquivalent: ""))
             menu.addItem(NSMenuItem(title: "Send the Fox", action: #selector(sendFox), keyEquivalent: ""))
@@ -93,8 +93,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             menu.addItem(NSMenuItem(title: "Add a Christmas Tree", action: #selector(addTree), keyEquivalent: ""))
             let sling = NSMenuItem(title: oc.slingshotOut ? "Put the Slingshot Away" : "Slingshot",
                                    action: #selector(toggleSlingshot), keyEquivalent: "")
-            sling.toolTip = oc.slingshotOut ? "The slingshot sinks back into the snow"
-                : "A slingshot pops up from the snow: press its pouch for a snowball, pull back and let go. Drag it onto a window or the Dock. Right-click or a short pull cancels"
+            sling.toolTip = oc.slingshotOut ? "Puts the slingshot away under the snow"
+                : "A slingshot rises out of the snow. Press the pouch to load a snowball, pull back, let go. Drag it onto a window or the Dock to move it. Right-click, or a short pull, to cancel"
             menu.addItem(sling)
             menu.addItem(.separator())
         }
@@ -107,7 +107,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             sub.addItem(item)
         }
         sub.addItem(.separator())
-        sub.addItem(NSMenuItem(title: "Restore my wallpaper", action: #selector(restoreWallpaper), keyEquivalent: ""))
+        sub.addItem(NSMenuItem(title: "Put my own wallpaper back", action: #selector(restoreWallpaper), keyEquivalent: ""))
         sub.items.forEach { $0.target = self }
         wp.submenu = sub
         menu.addItem(wp)
@@ -182,11 +182,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func pickWallpaper(_ sender: NSMenuItem) {
         guard let id = sender.representedObject as? String,
               let w = WallpaperManager.shared.wallpapers.first(where: { $0.id == id }) else { return }
-        do { try WallpaperManager.shared.set(w) } catch { alert("Couldn't set the wallpaper.") }
+        do { try WallpaperManager.shared.set(w) } catch { alert("The wallpaper didn't change. Please try again.") }
     }
 
     @objc private func restoreWallpaper() {
-        do { try WallpaperManager.shared.restore() } catch { alert("Couldn't set it on every display.") }
+        do { try WallpaperManager.shared.restore() } catch { alert("Some displays kept their old wallpaper.") }
     }
 
     @objc func openSettings() {

@@ -16,7 +16,7 @@ struct AuroraUniforms {
 
 /// The northern lights (Aurora, ported from; curtains from the static
 /// table at; uniforms as AuroraRenderer builds them).
-/// "Curtains of light ripple behind your windows. Every half minute or so the lights surge
+/// "The northern lights ripple behind your windows. Every half minute or so the lights surge
 /// brighter by themselves."
 struct Aurora {
     struct Curtain { let y0, amplitude, frequency, speed, height, brightness, seed: Double }

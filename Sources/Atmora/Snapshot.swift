@@ -18,7 +18,7 @@ enum Snapshot {
         let previous = s.effect
         s.effect = effect
         defer { s.effect = previous }
-        guard let ctx = MetalContext.shared else { print("Metal is unavailable"); exit(1) }
+        guard let ctx = MetalContext.shared else { print("Metal isn't available on this Mac"); exit(1) }
 
         let size = CGSize(width: 1470, height: 956)
         let scene = SnowScene(size: size, topInset: 33)

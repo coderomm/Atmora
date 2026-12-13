@@ -13,7 +13,7 @@ struct TrailInstance {
 /// along the bottom and lightning. Ported from Rain.step, spawn,
 /// splash, mist, bolt; drawing from RainDrawing
 /// with its colours, widths, alphas and streak lengths.
-/// "Streaks down and splashes on window tops and the Dock."
+/// "Pours down and splashes on window tops and the Dock."
 struct Rain {
     struct Drop { var x, y, prevY, vx, vy: Double; var depth: Int; var endY, key: Double }
     struct Droplet { var x, y, vx, vy, age, life: Double }

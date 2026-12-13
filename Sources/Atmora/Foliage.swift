@@ -477,7 +477,7 @@ final class FoliageAtlas {
               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let w = json["width"] as? Double, let h = json["height"] as? Double,
               let items = json["items"] as? [String: [Double]] else {
-            NSLog("Atmora: leaf and petal pictures are missing")
+            NSLog("Atmora: the leaf and petal artwork wasn't found")
             return
         }
         // Species in order: maple, oak, birch, ginkgo, japaneseMaple, beech, sweetgum.

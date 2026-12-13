@@ -1,7 +1,7 @@
 import Foundation
 import simd
 
-/// Starfall : "Meteors streak across the sky and burst on your windows."
+/// Starfall : "Shooting stars cross the sky and burst on your windows."
 /// Fields (meteors with magnitude, isFireball, tint, bornOverWindow, trains;
 /// sparks; flashes; nextShower; showStars). Launch and timing are (,
 ///); the burst sparks are designed. The twinkling stars
@@ -38,7 +38,7 @@ struct Starfall {
 
     var isActive: Bool { isOn || !meteors.isEmpty || !sparks.isEmpty || starLevel > 0 }
 
-    /// "Click to call a meteor": one streaks through towards the point.
+    /// "Click for a shooting star": one streaks through towards the point.
     ///: the meteor starts up to 520 pt back along its path (from the radiant above
     /// the top right corner) and runs 60 pt past the point.
     mutating func call(toX x: Double, y: Double, width: Double, height: Double, topInset: Double) {

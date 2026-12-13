@@ -214,7 +214,7 @@ final class SnowScene {
         }
     }
 
-    /// "Launch a firework" (menu, or a click on the empty desktop).
+    /// "Set off a firework" (menu, or a click on the empty desktop).
     func launchFirework(at point: CGPoint?) {
         let x = point.map { Double($0.x) } ?? Double(size.width) * (0.25 + 0.5 * Double.random(in: 0...1))
         let y = point.map { Double($0.y) } ?? Double(size.height) * (0.18 + 0.15 * Double.random(in: 0...1))
@@ -834,7 +834,7 @@ final class SnowScene {
         if layers[depth].count < caps[depth] { layers[depth].append(p) }
     }
 
-    // MARK: Pointer and snow ("Sweep the pointer through a pile to push the snow along.")
+    // MARK: Pointer and snow ("Run the pointer through a drift to push the snow along.")
 
     private static let pushMaxSpeed = 50.0     // Simulation +0xf8: slower than this pushes
     private static let pushMinSpeed = 15.0     // Simulation.pushMinSpeed (Simulation.init: 15)

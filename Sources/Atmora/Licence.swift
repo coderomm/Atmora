@@ -53,14 +53,14 @@ enum LicenceError: Error {
     case badFormat, notFound, inactive, limitReached, otherProduct, tooManyTries, offline, keychain, other(String)
     var message: String {
         switch self {
-        case .badFormat: return "That doesn't look like a licence key. Copy the whole key from your Atmora email and paste it here."
-        case .notFound: return "We couldn't find this key. Check it's the one from your Atmora email; if it is, write to us and we'll sort it out."
-        case .inactive: return "This key isn't active any more, maybe it was refunded. If that's a mistake, write to us and we'll fix it."
-        case .limitReached: return "This key is already in use on as many Macs as its plan allows. Free one in Atmora \u{203A} Settings \u{203A} Licence on that Mac, or write to us."
-        case .otherProduct: return "This key is for another app, not Atmora. Paste the key from your Atmora email."
-        case .tooManyTries: return "That was a lot of tries in a short time. Wait a minute, then try again."
-        case .offline: return "Atmora couldn't reach the licence check. Check your internet connection and try again."
-        case .keychain: return "Atmora couldn't keep your key safely on this Mac. Try again; if it keeps happening, write to us."
+        case .badFormat: return "That doesn't look like a licence key. Copy the full key from your Atmora purchase email and paste it here."
+        case .notFound: return "This key wasn't recognised. Make sure it's the one from your Atmora purchase email; if it is, email us and we'll put it right."
+        case .inactive: return "This key has been switched off, perhaps after a refund. If that's wrong, email us and we'll sort it out."
+        case .limitReached: return "All the Macs on this key's plan are in use. Free one up in Atmora \u{203A} Settings \u{203A} Licence on that Mac, or write to us."
+        case .otherProduct: return "This key belongs to a different app. Paste the key from your Atmora purchase email."
+        case .tooManyTries: return "Too many tries at once. Give it a minute, then try again."
+        case .offline: return "Atmora couldn't check your licence. Make sure you're online and try again."
+        case .keychain: return "Atmora couldn't save your key on this Mac. Try again, and if it keeps happening, email us."
         case .other(let s): return s
         }
     }
@@ -203,13 +203,13 @@ final class LicenceManager: ObservableObject {
         licensed = false
     }
 
-    /// "The snow stops on this Mac, and your key is free to use on another one."
+    /// "Atmora stops on this Mac and frees your key for another one."
     func deactivate() async {
         guard let (key, instance) = LicenceStore.load() else { return }
         working = true; defer { working = false }
         let r = try? await post("licenses/deactivate", ["license_key": key, "license_key_instance_id": instance])
         guard let (code, _) = r, (200..<300).contains(code) else {
-            lastError = "Nothing has changed. Check your internet connection and try again."; return
+            lastError = "Atmora couldn't connect, so nothing changed. Check you're online and try again."; return
         }
         LicenceStore.clear()
         UserDefaults.standard.removeObject(forKey: "licence.locked")
@@ -232,18 +232,18 @@ struct LicenceView: View {
             if LicenceManager.developerBuild && LicenceStore.load() == nil {
                 Text("Developer build: unlocked without a key. Build with RELEASE=1 for a build that needs one.").font(.headline)
             } else if lm.licensed {
-                Text("Thank you for supporting Atmora. The snow is yours.").font(.headline)
+                Text("Thank you for buying Atmora. Enjoy the sky.").font(.headline)
                 Button("Deactivate on this Mac") { Task { await lm.deactivate() } }.disabled(lm.working)
-                Text("The snow stops on this Mac, and your key is free to use on another one.")
+                Text("Atmora stops on this Mac and frees your key for another one.")
                     .font(.caption).foregroundStyle(.secondary)
             } else {
-                Text(lm.lockReason == "revoked" ? "This Mac's licence is no longer active (it may have been refunded or removed). Paste a key to bring the snow back."
-                     : lm.lockReason == "moved" ? "Your licence moved to another Mac. Paste a key to use Atmora here too."
-                     : "Paste the licence key from your email and the snow begins. No key yet? Atmora is a one-time purchase.")
+                Text(lm.lockReason == "revoked" ? "The licence on this Mac has been switched off, perhaps after a refund. Paste a key to bring the weather back."
+                     : lm.lockReason == "moved" ? "Your licence is now in use on another Mac. Paste a key to use Atmora here as well."
+                     : "Paste the key from your purchase email and the weather begins. No key yet? Atmora is a one-off purchase.")
                     .fixedSize(horizontal: false, vertical: true)
                 HStack {
                     TextField("Licence key", text: $key).textFieldStyle(.roundedBorder)
-                    Button(lm.working ? "One moment, still checking." : "Unlock") { Task { await lm.activate(key) } }
+                    Button(lm.working ? "Still checking, one moment." : "Unlock") { Task { await lm.activate(key) } }
                         .disabled(lm.working || key.isEmpty).keyboardShortcut(.defaultAction)
                 }
                 // Pay once: pick how many Macs, then buy (the key arrives by email).
@@ -256,8 +256,9 @@ struct LicenceView: View {
                     Text("The products aren't set yet (Info.plist AtmoraPlans).").font(.caption).foregroundStyle(.orange)
                 }
                 Text("Pay once, no subscription. Free updates within this major version. Move seats with Deactivate this Mac.")
-                    .font(.caption).foregroundStyle(.secondary)
-                Text("Opens the payment page in your browser. The key arrives by email.").font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                Text("Checkout opens in your browser, and your key comes by email.").font(.caption).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             if let e = lm.lastError { Text(e).font(.caption).foregroundStyle(.red).fixedSize(horizontal: false, vertical: true) }
         }

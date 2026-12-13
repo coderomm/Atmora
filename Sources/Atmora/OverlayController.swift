@@ -55,7 +55,7 @@ final class OverlayController {
 
     func start() {
         guard MetalContext.shared != nil else {
-            NSLog("Metal is unavailable")
+            NSLog("Metal isn't available on this Mac")
             return
         }
         rebuild()
@@ -93,7 +93,7 @@ final class OverlayController {
     private var saveTimer: Timer?
     private var santaTimer: Timer?
 
-    /// "Flies by every few hours; a gift once a day", from 1 December (to Twelfth Night) unless
+    /// "Passes overhead every few hours, with one gift a day", from 1 December (to Twelfth Night) unless
     /// "any time of year".
     private func santaSchedule() {
         let s = Settings.shared, d = UserDefaults.standard
@@ -123,7 +123,7 @@ final class OverlayController {
     /// "Add a Christmas tree (up to three)."
     func addTree() {
         if mainScene?.addTree(settings: Settings.shared) == false {
-            let a = NSAlert(); a.messageText = "Three trees make a forest already! Click one to decorate it instead."; a.runModal()
+            let a = NSAlert(); a.messageText = "Three trees already make a little forest. Click one to decorate it."; a.runModal()
         }
     }
     func sendSanta() { mainScene?.sendSanta(settings: Settings.shared) }
@@ -183,7 +183,7 @@ final class OverlayController {
     }
 
     /// Shows or pauses each screen's windows.
-    /// "Launch a firework": on the screen with the pointer, or at a desktop click.
+    /// "Set off a firework": on the screen with the pointer, or at a desktop click.
     func launchFirework(at global: NSPoint? = nil) {
         let p = global ?? NSEvent.mouseLocation
         for w in screens {
@@ -193,7 +193,7 @@ final class OverlayController {
         }
     }
 
-    /// "Click the desktop to launch": a click that lands on no window.
+    /// "Click the desktop to set one off": a click that lands on no window.
     private var clickMonitor: Any?
     func watchDesktopClicks() {
         clickMonitor = NSEvent.addGlobalMonitorForEvents(matching: .leftMouseDown) { [weak self] _ in
@@ -243,7 +243,7 @@ final class OverlayController {
         for w in screens {
             guard let screen = NSScreen.screens.first(where: { $0.displayID == w.id }) else { continue }
             let fullScreen = s.hideOverFullScreen && WindowTracker.shared.isFullScreen(on: screen)
-            // "Paste the licence key from your email and the snow begins."
+            // "Paste the key from your purchase email and the snow begins."
             let licensed = MainActor.assumeIsolated { LicenceManager.shared.licensed }
             let show = s.enabled && licensed && !asleep && !fullScreen
             if w.snowView.isPaused == show { FrameLog.write("screen \(w.id) show=\(show) enabled=\(s.enabled) asleep=\(asleep) fullScreen=\(fullScreen)") }

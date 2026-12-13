@@ -21,47 +21,47 @@ enum Kalam {
 
 struct SantaLetter {
     static let lines = [
-        "The best gifts can't be wrapped: a kind word, a little time, a warm laugh.",
-        "Snow falls without a sound and still changes everything. So can you.",
-        "Make one person smile today. That is plenty of magic for a day.",
-        "Every snowflake is different, and every one of them belongs to the snow.",
-        "Slow down. The cocoa is warm and the day can wait a minute.",
-        "A little light in the window helps more people find their way than you know.",
-        "Small steps in deep snow still get you home.",
-        "Say thank you to someone who won't expect it.",
-        "The cold makes warm hands feel even warmer. Hold on to the people you love.",
-        "Rest is not wasted time. Even reindeer sleep after a long night.",
-        "Your best idea this year may still be under the snow. Give it time.",
-        "Tell someone your good news today. Happiness grows when it has company.",
-        "Look up tonight. The same stars shine over everyone you miss.",
-        "Be gentle with yourself. You have carried a lot this year.",
-        "Kindness is funny: the more you give away, the more you seem to have.",
-        "Nobody builds a snowman alone for long. Someone always comes to help.",
-        "The world is a little brighter because you're in it.",
-        "Leave the last cookie for someone else. Then watch their face.",
-        "Even the longest night ends with a sunrise.",
-        "Write to an old friend. They are probably thinking of you too.",
-        "Every step leaves a track in fresh snow. Make yours a kind one.",
-        "Courage is just one brave minute, then another.",
-        "Laugh at yourself first. It saves everyone time.",
-        "You don't need a chimney to bring someone a gift. A call will do.",
-        "Today is a good day to forgive someone, maybe even yourself.",
-        "A warm heart melts more snow than any fire.",
-        "Some days you are the snowplough, some days the snowflake. Both are needed.",
-        "Listen more than you talk this week. People will remember.",
-        "Unwrap today slowly. Something good may be hiding in the tissue paper.",
-        "Thank you for being good this year. Yes, I noticed.",
+        "The gifts that matter most don't come in boxes. Time, a kind word, a shared laugh.",
+        "Quiet things change the world too. Snow does it every winter.",
+        "One smile you cause today is all the magic a day needs.",
+        "No two flakes are alike, and all of them make the snow. You belong too.",
+        "Take a breath. The day will still be there after your cocoa.",
+        "Leave a light on. Someone may be finding their way by it.",
+        "Deep snow or not, small steps still carry you home.",
+        "Surprise someone with a thank-you today.",
+        "Cold days make warm hands matter more. Hold on to your people.",
+        "Resting isn't wasting time. Even the reindeer nap after Christmas Eve.",
+        "Some ideas sleep under the snow until spring. Yours will wake up.",
+        "Share some good news today. Joy grows bigger when it's shared.",
+        "Look up tonight. Everyone you miss is under the same sky.",
+        "Go easy on yourself. This year asked a lot of you.",
+        "Kindness is the one thing that grows when you give it away.",
+        "Start a snowman and someone always comes to help. Start something today.",
+        "The world shines a little brighter with you in it.",
+        "Save the last biscuit for someone else, and enjoy their face.",
+        "The longest night of the year still ends in morning.",
+        "Send a note to an old friend. Chances are they miss you too.",
+        "Fresh snow shows every footprint. Leave kind ones.",
+        "Bravery is just one bold minute, and then the next.",
+        "Be the first to laugh at yourself. It makes the day lighter.",
+        "No chimney needed: a phone call is a fine gift too.",
+        "Forgive someone today, and perhaps include yourself.",
+        "No fire melts snow like a warm heart.",
+        "Some days you clear the road, some days you're the snowflake. The world needs both.",
+        "Listen a little more this week. People remember being heard.",
+        "Open today slowly. The best part might be under the tissue paper.",
+        "You've been good this year. I did notice.",
     ]
     var greeting: String, body: [String], signOff: String, ps: String
 
     static func make(name: String, snowmen: Int) -> SantaLetter {
         var body = [lines.randomElement()!]
         if snowmen > 0 { body.append("I saw your snowmen from the sleigh. Fine work!") }
-        body.append(["The snow is falling just for you today, and I wanted you to know someone noticed.",
-                     "Thank you for being good this year. Yes, I noticed."].randomElement()!)
+        body.append(["Today's snow is just for you, and I wanted you to know someone is thinking of you.",
+                     "You've been good this year. I did notice."].randomElement()!)
         let n = name.trimmingCharacters(in: .whitespaces)
         return SantaLetter(greeting: "Dear \(n.isEmpty ? "friend" : n),", body: body,
-                           signOff: "Love,\nSanta", ps: "P.S. The elves say hello.")
+                           signOff: "Love,\nSanta", ps: "P.S. The elves send their love.")
     }
     var text: String { ([greeting, ""] + body + ["", signOff, "", ps]).joined(separator: "\n") }
 }
@@ -112,7 +112,7 @@ struct WishView: View {
             if let star = Bundle.main.image(forResource: "wish-star") { Image(nsImage: star).resizable().frame(width: 64, height: 60) }
             if !sent {
                 Text("Make a wish").font(Kalam.font(26, bold: true))
-                TextField("Finish your wish", text: $text, axis: .vertical)
+                TextField("Finish writing your wish", text: $text, axis: .vertical)
                     .lineLimit(3...5).textFieldStyle(.roundedBorder).font(Kalam.font(18))
                 HStack {
                     Button("Not now") { close() }
@@ -127,9 +127,9 @@ struct WishView: View {
                     }.keyboardShortcut(.defaultAction).disabled(text.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             } else {
-                Text("Your wish is with Santa").font(Kalam.font(24, bold: true))
-                Text(care ? "Santa wants you to know you matter. If things feel heavy, please talk to someone today."
-                          : "Your wish is safe with me. I'll keep it close.")
+                Text("Santa has your wish").font(Kalam.font(24, bold: true))
+                Text(care ? "Santa wants you to know you matter. If things feel too heavy, please reach out to someone today."
+                          : "I'll keep your wish safe, close to my heart.")
                     .font(Kalam.font(18)).multilineTextAlignment(.center)
                 Button("Close") { close() }.keyboardShortcut(.defaultAction)
             }
@@ -141,7 +141,7 @@ struct WishView: View {
 struct CardView: View {
     let close: () -> Void
     @State private var design = 0
-    @State private var message = "Wishing you a cozy, snowy Christmas!"
+    @State private var message = "Wishing you a snug and snowy Christmas."
     @State private var from = Settings.shared.santaName
     @State private var to = ""
     @State private var kind = 0              // 0 picture, 1 video
@@ -167,7 +167,7 @@ struct CardView: View {
 
     var body: some View {
         VStack(spacing: 10) {
-            Text("A snow card for a friend").font(Kalam.font(22, bold: true))
+            Text("Send a friend a snowy card").font(Kalam.font(22, bold: true))
             card.clipShape(RoundedRectangle(cornerRadius: 12))
             Picker("", selection: $design) {
                 ForEach(0..<Self.designs.count, id: \.self) { Text(["Frost", "Kraft", "Night sky", "Snow globe"][$0]).tag($0) }
@@ -175,7 +175,7 @@ struct CardView: View {
             TextField("Message", text: $message).textFieldStyle(.roundedBorder)
             TextField("From", text: $from).textFieldStyle(.roundedBorder)
             TextField("To (email; several with commas)", text: $to).textFieldStyle(.roundedBorder)
-            Text("For Email: one address, or several with commas. Not kept.").font(.caption2).foregroundStyle(.secondary)
+            Text("For email: one address, or several separated by commas. They aren't saved.").font(.caption2).foregroundStyle(.secondary)
             Picker("", selection: $kind) { Text("Picture").tag(0); Text("Video").tag(1) }.pickerStyle(.segmented)
             HStack {
                 Button("Copy") { Task { await copy() } }
@@ -212,7 +212,7 @@ struct CardView: View {
         let url = dir.appendingPathComponent("Snow card.mp4")
         exporting = true; defer { exporting = false }
         do { try await SnowCardVideo.make(background: cg, to: url); return url } catch {
-            status = "The video could not be made. Try again, or pick Picture."; return nil
+            status = "The video didn't work this time. Try again, or choose Picture."; return nil
         }
     }
 
@@ -232,12 +232,12 @@ struct CardView: View {
         }
     }
 
-    /// Opens a new email with the card attached ("A snow card from …").
+    /// Opens a new email with the card attached ("A snowy card from …").
     @MainActor private func email() async {
         guard let url = await file() else { return }
         let recipients = to.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { $0.contains("@") }
-        let subject = from.isEmpty ? "A snow card for you" : "A snow card from \(from)"
-        let body = "I made you a snow card. Hope it brings a little snow your way!"
+        let subject = from.isEmpty ? "A snowy card for you" : "A snowy card from \(from)"
+        let body = "I made you a snowy card. I hope it brings a little winter magic your way."
         if let svc = NSSharingService(named: .composeEmail), svc.canPerform(withItems: [body, url]) {
             svc.recipients = recipients
             svc.subject = subject
@@ -246,7 +246,7 @@ struct CardView: View {
         } else {
             NSPasteboard.general.clearContents()
             if let img = picture() { NSPasteboard.general.writeObjects([img]) }
-            status = "No mail app opened. The card is copied: paste it anywhere."
+            status = "No mail app opened, so the card is on your clipboard. Paste it wherever you like."
         }
     }
 }
@@ -315,7 +315,7 @@ final class GiftWindows {
         switch kind {
         case 0:
             let letter = SantaLetter.make(name: Settings.shared.santaName, snowmen: snowmen)
-            view = AnyView(LetterView(letter: letter, close: closeAction)); title = "A note from Santa"
+            view = AnyView(LetterView(letter: letter, close: closeAction)); title = "Santa wrote back"
         case 1: view = AnyView(WishView(close: closeAction)); title = "Make a wish"
         default: view = AnyView(CardView(close: closeAction)); title = "A snow card"
         }
@@ -340,10 +340,10 @@ struct OnboardingView: View {
     @State private var page = 0
     @ObservedObject var s = Settings.shared
     private let pages: [(String, String)] = [
-        ("Welcome to Atmora", "Snow falls at three depths and piles up on your windows and the Dock."),
-        ("Atmora lives in your menu bar, up by the clock.", "Click it for snowmen, the fox, Santa, the slingshot and Settings."),
-        ("Play with the snow", "Roll snowballs, build snowmen and meet the fox. Santa visits from 1 December."),
-        ("Private by design", "No permissions to give. Atmora sees where windows are, never what's in them."),
+        ("Say hello to Atmora", "Snow falls at three depths and piles up on your windows and the Dock."),
+        ("You'll find Atmora in the menu bar, near the clock.", "Click it for snowmen, the fox, Santa, the slingshot and Settings."),
+        ("Play with the snow", "Play in the snow, build a snowman, meet the fox. From 1 December, Santa drops by."),
+        ("Nothing leaves your Mac", "No permissions to give. Atmora sees where windows are, never what's in them."),
     ]
     var body: some View {
         VStack(spacing: 18) {
@@ -352,7 +352,7 @@ struct OnboardingView: View {
             Text(pages[page].1).font(.body).multilineTextAlignment(.center).foregroundStyle(.secondary)
             if page == 2 { Toggle("Play with snow", isOn: $s.playWithSnow).toggleStyle(.switch) }
             if page == pages.count - 1 {
-                Text("You can change all of this later in Settings.").font(.caption).foregroundStyle(.secondary)
+                Text("All of this can be changed later in Settings.").font(.caption).foregroundStyle(.secondary)
             }
             HStack(spacing: 6) {
                 ForEach(0..<pages.count, id: \.self) { Circle().fill($0 == page ? Color.accentColor : .secondary.opacity(0.4)).frame(width: 7, height: 7) }

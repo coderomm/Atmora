@@ -53,7 +53,7 @@ final class MetalContext {
         do {
             library = try device.makeLibrary(source: shaderSource, options: nil)
         } catch {
-            NSLog("Snow shader failed to compile: %@", "\(error)")
+            NSLog("Couldn't build the drawing shaders: %@", "\(error)")
             throw Failure.shader("\(error)")
         }
         func pipeline(_ v: String, _ f: String) throws -> MTLRenderPipelineState {
