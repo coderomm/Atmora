@@ -1,0 +1,381 @@
+{
+ "ground": [
+  600,
+  990
+ ],
+ "rigPixelsPerPoint": 18,
+ "parts": [
+  {
+   "name": "backFarUpper",
+   "image": "fox-leg-back-upper-far",
+   "size": [
+    301,
+    317
+   ],
+   "anchor": [
+    150,
+    80
+   ],
+   "at": [
+    655,
+    575
+   ],
+   "scale": 0.71,
+   "z": 1,
+   "shade": 0.72,
+   "parent": "body",
+   "motion": "backFarUpper",
+   "angle": 0
+  },
+  {
+   "name": "backFarLower",
+   "image": "fox-leg-back-lower-far",
+   "size": [
+    222,
+    439
+   ],
+   "anchor": [
+    90,
+    50
+   ],
+   "at": [
+    600,
+    705
+   ],
+   "scale": 0.71,
+   "z": 0,
+   "shade": 0.72,
+   "parent": "backFarUpper",
+   "motion": "backFarLower"
+  },
+  {
+   "name": "frontFarUpper",
+   "image": "fox-leg-front-upper-far",
+   "size": [
+    276,
+    298
+   ],
+   "anchor": [
+    180,
+    70
+   ],
+   "at": [
+    320,
+    560
+   ],
+   "scale": 0.71,
+   "z": 1,
+   "shade": 0.72,
+   "parent": "body",
+   "motion": "frontFarUpper",
+   "angle": 0
+  },
+  {
+   "name": "frontFarLower",
+   "image": "fox-leg-front-lower-far",
+   "size": [
+    265,
+    468
+   ],
+   "anchor": [
+    215,
+    55
+   ],
+   "at": [
+    295,
+    700
+   ],
+   "scale": 0.71,
+   "z": 0,
+   "shade": 0.72,
+   "parent": "frontFarUpper",
+   "motion": "frontFarLower"
+  },
+  {
+   "name": "body",
+   "image": "fox-body",
+   "size": [
+    909,
+    496
+   ],
+   "anchor": [
+    455,
+    250
+   ],
+   "at": [
+    600,
+    575
+   ],
+   "scale": 0.68,
+   "z": 5,
+   "motion": "body"
+  },
+  {
+   "name": "backNearUpper",
+   "image": "fox-leg-back-upper",
+   "size": [
+    304,
+    317
+   ],
+   "anchor": [
+    150,
+    80
+   ],
+   "at": [
+    765,
+    575
+   ],
+   "scale": 0.71,
+   "z": 7,
+   "parent": "body",
+   "motion": "backNearUpper",
+   "angle": 0
+  },
+  {
+   "name": "backNearLower",
+   "image": "fox-leg-back-lower",
+   "size": [
+    218,
+    438
+   ],
+   "anchor": [
+    90,
+    50
+   ],
+   "at": [
+    790,
+    705
+   ],
+   "scale": 0.71,
+   "z": 6,
+   "parent": "backNearUpper",
+   "motion": "backNearLower"
+  },
+  {
+   "name": "frontNearUpper",
+   "image": "fox-leg-front-upper",
+   "size": [
+    279,
+    300
+   ],
+   "anchor": [
+    180,
+    70
+   ],
+   "at": [
+    390,
+    560
+   ],
+   "scale": 0.71,
+   "z": 9,
+   "parent": "body",
+   "motion": "frontNearUpper",
+   "angle": 0
+  },
+  {
+   "name": "frontNearLower",
+   "image": "fox-leg-front-lower",
+   "size": [
+    268,
+    467
+   ],
+   "anchor": [
+    215,
+    55
+   ],
+   "at": [
+    370,
+    700
+   ],
+   "scale": 0.71,
+   "z": 8,
+   "parent": "frontNearUpper",
+   "motion": "frontNearLower"
+  },
+  {
+   "name": "head",
+   "image": "fox-head",
+   "size": [
+    583,
+    697
+   ],
+   "anchor": [
+    380,
+    560
+   ],
+   "at": [
+    334,
+    442
+   ],
+   "scale": 0.85,
+   "z": 10,
+   "parent": "body",
+   "motion": "head"
+  },
+  {
+   "name": "tail",
+   "image": "fox-tail",
+   "size": [
+    446,
+    680
+   ],
+   "anchor": [
+    90,
+    470
+   ],
+   "at": [
+    890,
+    510
+   ],
+   "scale": 1.0,
+   "z": 4,
+   "parent": "body",
+   "motion": "tail1"
+  }
+ ],
+ "poses": [
+  {
+   "name": "sit",
+   "image": "fox-pose-sit",
+   "size": [
+    324,
+    499
+   ],
+   "anchor": [
+    162.0,
+    491
+   ],
+   "scale": 2.2
+  },
+  {
+   "name": "sleep",
+   "image": "fox-pose-sleep",
+   "size": [
+    1016,
+    875
+   ],
+   "anchor": [
+    508.0,
+    867
+   ],
+   "scale": 0.76
+  },
+  {
+   "name": "happy",
+   "image": "fox-pose-happy",
+   "size": [
+    375,
+    403
+   ],
+   "anchor": [
+    187.5,
+    395
+   ],
+   "scale": 2.4
+  },
+  {
+   "name": "pounce",
+   "image": "fox-pose-pounce",
+   "size": [
+    419,
+    438
+   ],
+   "anchor": [
+    209.5,
+    430
+   ],
+   "scale": 2.4
+  },
+  {
+   "name": "startled",
+   "image": "fox-pose-startled",
+   "size": [
+    438,
+    412
+   ],
+   "anchor": [
+    219.0,
+    404
+   ],
+   "scale": 2.4
+  },
+  {
+   "name": "run",
+   "image": "fox-pose-run",
+   "size": [
+    736,
+    380
+   ],
+   "anchor": [
+    368.0,
+    372
+   ],
+   "scale": 2.4
+  },
+  {
+   "name": "crouch",
+   "image": "fox-pose-crouch",
+   "size": [
+    411,
+    382
+   ],
+   "anchor": [
+    205.5,
+    374
+   ],
+   "scale": 2.4
+  },
+  {
+   "name": "star",
+   "image": "fox-pose-star",
+   "size": [
+    478,
+    389
+   ],
+   "anchor": [
+    239.0,
+    381
+   ],
+   "scale": 2.4
+  },
+  {
+   "name": "sniff",
+   "image": "fox-pose-sniff",
+   "size": [
+    605,
+    457
+   ],
+   "anchor": [
+    302.5,
+    449
+   ],
+   "scale": 2.4
+  },
+  {
+   "name": "trot",
+   "image": "fox-pose-trot",
+   "size": [
+    567,
+    479
+   ],
+   "anchor": [
+    283.5,
+    471
+   ],
+   "scale": 2.4
+  },
+  {
+   "name": "pet",
+   "image": "fox-pose-pet",
+   "size": [
+    806,
+    992
+   ],
+   "anchor": [
+    403.0,
+    984
+   ],
+   "scale": 1.1067
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+  "arm-left" : {
+    "contentHeight" : 248.18320610687022,
+    "contentWidth" : 235.48091603053433,
+    "height" : 256,
+    "width" : 243
+  },
+  "arm-right" : {
+    "contentHeight" : 205.71428571428569,
+    "contentWidth" : 248.68571428571428,
+    "height" : 213,
+    "width" : 256
+  },
+  "ball-1" : {
+    "contentHeight" : 252.00890868596881,
+    "contentWidth" : 253.71937639198217,
+    "height" : 254,
+    "width" : 256
+  },
+  "ball-2" : {
+    "contentHeight" : 252.57142857142856,
+    "contentWidth" : 253.71428571428569,
+    "height" : 255,
+    "width" : 256
+  },
+  "ball-3" : {
+    "contentHeight" : 253.13646532438477,
+    "contentWidth" : 253.70917225950782,
+    "height" : 255,
+    "width" : 256
+  },
+  "ball-4" : {
+    "contentHeight" : 252.57142857142856,
+    "contentWidth" : 253.71428571428569,
+    "height" : 255,
+    "width" : 256
+  },
+  "button" : {
+    "contentHeight" : 85,
+    "contentWidth" : 88,
+    "height" : 93,
+    "width" : 96
+  },
+  "carrot" : {
+    "contentHeight" : 120.6857142857143,
+    "contentWidth" : 246.24761904761908,
+    "height" : 130,
+    "width" : 256
+  },
+  "face-dizzy" : {
+    "contentHeight" : 182.64756446991404,
+    "contentWidth" : 250.13180515759311,
+    "height" : 189,
+    "width" : 256
+  },
+  "face-happy" : {
+    "contentHeight" : 174.3653250773994,
+    "contentWidth" : 249.65944272445822,
+    "height" : 181,
+    "width" : 256
+  },
+  "face-scared" : {
+    "contentHeight" : 206.26285714285714,
+    "contentWidth" : 250.14857142857142,
+    "height" : 212,
+    "width" : 256
+  },
+  "face-surprised" : {
+    "contentHeight" : 218.68474576271186,
+    "contentWidth" : 249.05762711864406,
+    "height" : 226,
+    "width" : 256
+  },
+  "hat-beanie" : {
+    "contentHeight" : 233.68807339449543,
+    "contentWidth" : 251.30275229357801,
+    "height" : 238,
+    "width" : 256
+  },
+  "hat-santa" : {
+    "contentHeight" : 178,
+    "contentWidth" : 252,
+    "height" : 182,
+    "width" : 256
+  },
+  "hat-top" : {
+    "contentHeight" : 189.69369369369369,
+    "contentWidth" : 251.38738738738738,
+    "height" : 194,
+    "width" : 256
+  },
+  "scarf-tail" : {
+    "contentHeight" : 249.69846153846154,
+    "contentWidth" : 192.98461538461538,
+    "height" : 256,
+    "width" : 199
+  },
+  "scarf-wrap" : {
+    "contentHeight" : 138.81198910081744,
+    "contentWidth" : 250.41961852861036,
+    "height" : 144,
+    "width" : 256
+  }
+}

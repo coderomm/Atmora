@@ -1,0 +1,46 @@
+{
+  "arm-down" : {
+    "height" : 111,
+    "width" : 136
+  },
+  "arm-up" : {
+    "height" : 155,
+    "width" : 135
+  },
+  "beacon-off" : {
+    "height" : 113,
+    "width" : 140
+  },
+  "beacon-on" : {
+    "height" : 114,
+    "width" : 140
+  },
+  "blade" : {
+    "height" : 361,
+    "width" : 485
+  },
+  "body" : {
+    "height" : 494,
+    "width" : 834
+  },
+  "puff" : {
+    "height" : 99,
+    "width" : 108
+  },
+  "puff-big" : {
+    "height" : 149,
+    "width" : 158
+  },
+  "spray" : {
+    "height" : 109,
+    "width" : 149
+  },
+  "spray-big" : {
+    "height" : 135,
+    "width" : 267
+  },
+  "wheel" : {
+    "height" : 331,
+    "width" : 317
+  }
+}

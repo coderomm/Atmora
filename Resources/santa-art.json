@@ -1,0 +1,78 @@
+{
+  "gift" : {
+    "height" : 26.199999999999999,
+    "width" : 24
+  },
+  "gift-open" : {
+    "height" : 24.800000000000001,
+    "width" : 33
+  },
+  "gift-opening" : {
+    "height" : 28.399999999999999,
+    "width" : 24.399999999999999
+  },
+  "lantern-off" : {
+    "height" : 22.600000000000001,
+    "width" : 14
+  },
+  "lantern-on" : {
+    "height" : 22.600000000000001,
+    "width" : 13.800000000000001
+  },
+  "quote-card" : {
+    "height" : 78.200000000000003,
+    "width" : 120
+  },
+  "reindeer-1" : {
+    "harnessX" : 36.071148532205108,
+    "harnessY" : 30.86311832510787,
+    "height" : 50.799999999999997,
+    "width" : 73
+  },
+  "reindeer-2" : {
+    "harnessX" : 28.706525144027129,
+    "harnessY" : 29.935976592470183,
+    "height" : 51.600000000000001,
+    "width" : 50
+  },
+  "reindeer-3" : {
+    "harnessX" : 27.55376764365317,
+    "harnessY" : 29.737452180753088,
+    "height" : 47.799999999999997,
+    "width" : 47.600000000000001
+  },
+  "reindeer-4" : {
+    "harnessX" : 29.174721950784377,
+    "harnessY" : 30.061772946409384,
+    "height" : 52.200000000000003,
+    "width" : 59.600000000000001
+  },
+  "santa" : {
+    "height" : 40,
+    "width" : 33.799999999999997
+  },
+  "santa-arm-reins" : {
+    "height" : 15.4,
+    "width" : 25.399999999999999
+  },
+  "santa-arm-wave-1" : {
+    "height" : 13.4,
+    "width" : 21.600000000000001
+  },
+  "santa-arm-wave-2" : {
+    "height" : 18.199999999999999,
+    "width" : 18.600000000000001
+  },
+  "santa-arm-wave-3" : {
+    "height" : 22.399999999999999,
+    "width" : 18
+  },
+  "sleigh" : {
+    "height" : 41,
+    "width" : 90
+  },
+  "sleigh-gifts" : {
+    "height" : 33.799999999999997,
+    "width" : 43.399999999999999
+  }
+}
