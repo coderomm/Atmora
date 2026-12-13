@@ -27,11 +27,18 @@ licence required, for trying the purchase and unlock flow with test cards.
 
 ## Updates
 
-Sparkle 2. Set `SUFeedURL` in `Info.plist`; the public key is `SUPublicEDKey`, the private key is
-in your login Keychain under the account `atmora`. To publish: build a signed and notarised
-release, zip it, then run
-`.build/artifacts/sparkle/Sparkle/bin/generate_appcast --account atmora <folder>` and upload
-the folder's files.
+Sparkle 2. The feed is `https://atmora.omsharma.tech/appcast.xml` (`SUFeedURL`), served from the
+website repo. The public key is `SUPublicEDKey`; the private key is in your login Keychain under
+the account `atmora`.
+
+To release, with the website repo checked out next to this one (`../atmora-site`):
+
+    SIGN_IDENTITY="Developer ID Application: …" scripts/release.sh 1.0.1 "What changed"
+
+It bumps the version and build number, builds, zips the app into the site's `downloads/`, signs the
+zip for Sparkle, adds it to the top of `appcast.xml`, and points the site's `/download` link at it.
+Then commit `Info.plist` here, and commit and push the website to publish. Notarise the app before
+release so it opens without warnings.
 
 ## Tests
 

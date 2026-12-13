@@ -105,7 +105,7 @@
 	<key>SUEnableSystemProfiling</key>
 	<false/>
 	<key>SUFeedURL</key>
-	<string>https://REPLACE-with-your-feed.example/appcast.xml</string>
+	<string>https://atmora.omsharma.tech/appcast.xml</string>
 	<key>SUPublicEDKey</key>
 	<string>bKnaBbdTZZP99zW4IjxOp3A6gCviWAD4/q7mIrzfngs=</string>
 	<key>SUScheduledCheckInterval</key>
