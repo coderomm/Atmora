@@ -66,29 +66,56 @@ enum LicenceError: Error {
     }
 }
 
-/// The key and this Mac's instance id, kept in the Keychain.
+/// The key and this Mac's instance id. Release builds keep them in the Keychain. Test and
+/// developer builds keep them in a file instead: their signature changes with every build, and
+/// macOS would ask for the Keychain password after each one.
 enum LicenceStore {
-    static let service = "app.atmora.Atmora.rebuild.licence"
+    static let service = "app.atmora.Atmora.licence"
+
     static func save(key: String, instance: String) -> Bool {
-        let data = try? JSONEncoder().encode(["key": key, "instance": instance])
-        let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
-                                kSecAttrAccount as String: "licence"]
+        guard let data = try? JSONEncoder().encode(["key": key, "instance": instance]) else { return false }
+        #if DODO_TEST || DEV_UNLOCK
+        guard let url = fileURL else { return false }
+        try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        return (try? data.write(to: url, options: .atomic)) != nil
+        #else
+        let q = query
         SecItemDelete(q as CFDictionary)
         var add = q; add[kSecValueData as String] = data
         return SecItemAdd(add as CFDictionary, nil) == errSecSuccess
+        #endif
     }
+
     static func load() -> (key: String, instance: String)? {
-        let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
-                                kSecAttrAccount as String: "licence", kSecReturnData as String: true]
+        #if DODO_TEST || DEV_UNLOCK
+        guard let url = fileURL, let d = try? Data(contentsOf: url) else { return nil }
+        #else
+        var q = query; q[kSecReturnData as String] = true
         var out: AnyObject?
-        guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let d = out as? Data,
-              let j = try? JSONDecoder().decode([String: String].self, from: d), let k = j["key"], let i = j["instance"] else { return nil }
+        guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let d = out as? Data else { return nil }
+        #endif
+        guard let j = try? JSONDecoder().decode([String: String].self, from: d), let k = j["key"], let i = j["instance"] else { return nil }
         return (k, i)
     }
+
     static func clear() {
-        SecItemDelete([kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
-                       kSecAttrAccount as String: "licence"] as CFDictionary)
+        #if DODO_TEST || DEV_UNLOCK
+        if let url = fileURL { try? FileManager.default.removeItem(at: url) }
+        #else
+        SecItemDelete(query as CFDictionary)
+        #endif
     }
+
+    private static var query: [String: Any] {
+        [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service, kSecAttrAccount as String: "licence"]
+    }
+
+    #if DODO_TEST || DEV_UNLOCK
+    private static var fileURL: URL? {
+        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first?
+            .appendingPathComponent("Atmora/test-licence.json")
+    }
+    #endif
 }
 
 @MainActor

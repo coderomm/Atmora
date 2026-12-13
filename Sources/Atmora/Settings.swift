@@ -117,7 +117,7 @@ final class Settings: ObservableObject {
     @Published var disabledScreens: Set<UInt32> { didSet { d.set(Array(disabledScreens), forKey: "disabledScreens") } }
 
     private init() {
-        // Values saved by the first rebuild used other scales: start those afresh once.
+        // Values saved by early versions used other scales: start those afresh once.
         if !d.bool(forKey: "settingsV2") {
             for k in ["amount", "speed", "wind", "depth", "overWindows"] { d.removeObject(forKey: k) }
             d.set(true, forKey: "settingsV2")
