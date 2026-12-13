@@ -2,6 +2,41 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>AtmoraPlans</key>
+	<array>
+		<dict>
+			<key>name</key>
+			<string>1 Mac</string>
+			<key>price</key>
+			<string>$9</string>
+			<key>product</key>
+			<string>REPLACE-pdt-1-mac</string>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>3 Macs</string>
+			<key>price</key>
+			<string>$15</string>
+			<key>product</key>
+			<string>REPLACE-pdt-3-macs</string>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>5 Macs</string>
+			<key>price</key>
+			<string>$19</string>
+			<key>product</key>
+			<string>REPLACE-pdt-5-macs</string>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Unlimited</string>
+			<key>price</key>
+			<string>$29</string>
+			<key>product</key>
+			<string>REPLACE-pdt-unlimited</string>
+		</dict>
+	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
@@ -22,10 +57,6 @@
 	<string>1.0.0</string>
 	<key>CFBundleVersion</key>
 	<string>1</string>
-	<key>DodoProductFiveMacs</key>
-	<string>REPLACE-pdt-five-macs</string>
-	<key>DodoProductTwoMacs</key>
-	<string>REPLACE-pdt-two-macs</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.entertainment</string>
 	<key>LSMinimumSystemVersion</key>

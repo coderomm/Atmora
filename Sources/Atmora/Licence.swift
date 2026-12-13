@@ -2,24 +2,32 @@ import AppKit
 import Security
 import SwiftUI
 
-/// Licensing through Dodo Payments' public
-/// licence endpoints, no secret key in the app. A key is activated once per Mac (an "instance"),
-/// checked again now and then, and can be deactivated to free it for another Mac. Plans: two Macs
-/// or five Macs.
+/// Licensing through Dodo Payments' public licence endpoints; no secret key in the app. Pay once
+/// for 1, 3 or 5 Macs, or Unlimited. A key is activated once per Mac (an "instance"), checked again
+/// now and then, and deactivated to move it to another Mac. Free updates within the major version
+/// bought: this version's products (Info.plist AtmoraPlans) are the only ones that unlock it.
 enum DodoLicence {
     static let api = URL(string: "https://live.dodopayments.com")!
     static let checkout = "https://checkout.dodopayments.com/buy/"
-    /// This app's products (Info.plist DodoProductTwoMacs / DodoProductFiveMacs); only these unlock it.
-    static func product(_ key: String) -> String? {
-        let v = Bundle.main.object(forInfoDictionaryKey: key) as? String ?? ""
-        return v.hasPrefix("pdt_") ? v : nil
+
+    struct Plan: Identifiable, Hashable {
+        let name: String        // "1 Mac", "3 Macs", "5 Macs", "Unlimited"
+        let product: String?    // pdt_…, nil until set
+        let price: String       // shown on the button, e.g. "$9"
+        var id: String { name }
     }
-    static var buyTwoMacs: String? { product("DodoProductTwoMacs") }
-    static var buyFiveMacs: String? { product("DodoProductFiveMacs") }
+
+    /// Info.plist AtmoraPlans: [{name, product, price}], in order.
+    static var plans: [Plan] {
+        let raw = Bundle.main.object(forInfoDictionaryKey: "AtmoraPlans") as? [[String: String]] ?? []
+        return raw.map { d in
+            let pid = d["product"] ?? ""
+            return Plan(name: d["name"] ?? "", product: pid.hasPrefix("pdt_") ? pid : nil, price: d["price"] ?? "")
+        }
+    }
     static var products: [String: Int] {
         var out: [String: Int] = [:]
-        if let p = buyTwoMacs { out[p] = 0 }
-        if let p = buyFiveMacs { out[p] = 1 }
+        for (i, p) in plans.enumerated() { if let id = p.product { out[id] = i } }
         return out
     }
     static var configured: Bool { !products.isEmpty }
@@ -172,8 +180,8 @@ final class LicenceManager: ObservableObject {
         licensed = false
     }
 
-    func openCheckout(fiveMacs: Bool) {
-        guard let id = fiveMacs ? DodoLicence.buyFiveMacs : DodoLicence.buyTwoMacs else { return }
+    func openCheckout(_ plan: DodoLicence.Plan) {
+        guard let id = plan.product else { return }
         if let url = URL(string: DodoLicence.checkout + id + "?quantity=1") { NSWorkspace.shared.open(url) }
     }
 }
@@ -182,6 +190,7 @@ final class LicenceManager: ObservableObject {
 struct LicenceView: View {
     @ObservedObject var lm = LicenceManager.shared
     @State private var key = ""
+    @State private var plan: DodoLicence.Plan? = DodoLicence.plans.first
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             if LicenceManager.developerBuild && LicenceStore.load() == nil {
@@ -201,14 +210,17 @@ struct LicenceView: View {
                     Button(lm.working ? "One moment, still checking." : "Unlock") { Task { await lm.activate(key) } }
                         .disabled(lm.working || key.isEmpty).keyboardShortcut(.defaultAction)
                 }
-                HStack {
-                    Button("Buy for 2 Macs") { lm.openCheckout(fiveMacs: false) }.disabled(DodoLicence.buyTwoMacs == nil)
-                    Button("Buy for 5 Macs") { lm.openCheckout(fiveMacs: true) }.disabled(DodoLicence.buyFiveMacs == nil)
-                }
+                // Pay once: pick how many Macs, then buy (the key arrives by email).
+                Picker("", selection: $plan) {
+                    ForEach(DodoLicence.plans) { Text($0.name).tag(Optional($0)) }
+                }.pickerStyle(.segmented)
+                Button(plan.map { "Buy Atmora \u{00B7} \($0.price) USD" } ?? "Buy Atmora") { if let p = plan { lm.openCheckout(p) } }
+                    .disabled(plan?.product == nil)
                 if !DodoLicence.configured {
-                    Text("The products aren't set yet (Info.plist DodoProductTwoMacs / DodoProductFiveMacs).")
-                        .font(.caption).foregroundStyle(.orange)
+                    Text("The products aren't set yet (Info.plist AtmoraPlans).").font(.caption).foregroundStyle(.orange)
                 }
+                Text("Pay once, no subscription. Free updates within this major version. Move seats with Deactivate this Mac.")
+                    .font(.caption).foregroundStyle(.secondary)
                 Text("Opens the payment page in your browser. The key arrives by email.").font(.caption).foregroundStyle(.secondary)
             }
             if let e = lm.lastError { Text(e).font(.caption).foregroundStyle(.red).fixedSize(horizontal: false, vertical: true) }

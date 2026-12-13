@@ -17,8 +17,9 @@ Needs the Swift toolchain (Command Line Tools); no Xcode. Sparkle is fetched by 
 ## Licensing
 
 Dodo Payments licence keys, checked through Dodo's public licence endpoints (activate, validate,
-deactivate on `https://live.dodopayments.com`). Set the two products in `Info.plist`:
-`DodoProductTwoMacs` and `DodoProductFiveMacs` (`pdt_…`). The key and this Mac's instance id are
+deactivate on `https://live.dodopayments.com`). Pay once for 1, 3 or 5 Macs, or Unlimited; free
+updates within the major version bought. Set the plans in `Info.plist` → `AtmoraPlans` (name,
+`pdt_…` product id, display price). The key and this Mac's instance id are
 kept in the Keychain; the app checks at launch and daily, and only a clear "not valid" locks it.
 Developer builds (without `RELEASE=1`) unlock without a key.
 
