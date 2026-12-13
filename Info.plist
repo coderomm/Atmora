@@ -10,7 +10,7 @@
 			<key>price</key>
 			<string>$15</string>
 			<key>product</key>
-			<string>REPLACE-pdt-1-mac</string>
+			<string>pdt_0Ntzg4fs9AGC9eswXXWUc</string>
 		</dict>
 		<dict>
 			<key>name</key>
@@ -18,7 +18,7 @@
 			<key>price</key>
 			<string>$37</string>
 			<key>product</key>
-			<string>REPLACE-pdt-3-macs</string>
+			<string>pdt_0Ntzg4hT7MU7M1PyAmmbP</string>
 		</dict>
 		<dict>
 			<key>name</key>
@@ -26,7 +26,7 @@
 			<key>price</key>
 			<string>$57</string>
 			<key>product</key>
-			<string>REPLACE-pdt-5-macs</string>
+			<string>pdt_0Ntzg4idfgaKB4HXtd9j6</string>
 		</dict>
 		<dict>
 			<key>name</key>
@@ -34,7 +34,7 @@
 			<key>price</key>
 			<string>$99</string>
 			<key>product</key>
-			<string>REPLACE-pdt-unlimited</string>
+			<string>pdt_0Ntzg4ji8ipRDdDQhvrSh</string>
 		</dict>
 	</array>
 	<key>AtmoraPlansTest</key>
