@@ -8,7 +8,7 @@
 			<key>name</key>
 			<string>1 Mac</string>
 			<key>price</key>
-			<string>$9</string>
+			<string>$15</string>
 			<key>product</key>
 			<string>REPLACE-pdt-1-mac</string>
 		</dict>
@@ -16,7 +16,7 @@
 			<key>name</key>
 			<string>3 Macs</string>
 			<key>price</key>
-			<string>$15</string>
+			<string>$37</string>
 			<key>product</key>
 			<string>REPLACE-pdt-3-macs</string>
 		</dict>
@@ -24,7 +24,7 @@
 			<key>name</key>
 			<string>5 Macs</string>
 			<key>price</key>
-			<string>$19</string>
+			<string>$57</string>
 			<key>product</key>
 			<string>REPLACE-pdt-5-macs</string>
 		</dict>
@@ -32,7 +32,7 @@
 			<key>name</key>
 			<string>Unlimited</string>
 			<key>price</key>
-			<string>$29</string>
+			<string>$79</string>
 			<key>product</key>
 			<string>REPLACE-pdt-unlimited</string>
 		</dict>
