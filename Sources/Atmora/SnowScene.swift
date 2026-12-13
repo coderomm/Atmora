@@ -53,6 +53,8 @@ struct Particle {
     var glint = 0.0
     var lands = false, thrown = false, fromSky = true
     var fade = 0.0
+    /// Snow shaken off a window falls past that window instead of landing back on it.
+    var skipWindow = 0
 }
 
 // MARK: - Piles
@@ -438,7 +440,7 @@ final class SnowScene {
     private let landingShare = 0.5   // SnowEffect.init
     static let windowLimit = 30.0
     static let cornerInset = 8.0, cornerRadius = 18.0
-    static let flingSpeed = 360.0
+    static let flingSpeed = 1100.0
     static let dt = 1.0 / 60.0
 
     init(size: CGSize, topInset: CGFloat) {
@@ -470,7 +472,7 @@ final class SnowScene {
 
     func update(dt: Double, windows: [SeenWindow], windowsTime: Double = 0, dockRect: CGRect?, mouse: CGPoint?, settings s: Settings) {
         if windowsTime > snapshotTime {
-            snapshotGap = snapshotTime > 0 ? max(0.02, windowsTime - snapshotTime) : 0.1
+            snapshotGap = snapshotTime > 0 ? max(0.012, windowsTime - snapshotTime) : 0.1
             snapshotTime = windowsTime
         }
         // Pointer velocity : half the new speed plus half the old,
@@ -570,7 +572,7 @@ final class SnowScene {
                 if p.y > ctx.height + 60 || p.x < -320 || p.x > ctx.width + 340 || (p.fade > 0 && p.alpha <= 0) {
                     layers[d].swapAt(i, layers[d].count - 1); layers[d].removeLast(); continue
                 }
-                if s.piles, d == Depth.middle.rawValue, p.lands, p.vy > 0, let (pile, col) = hitTest(p, ctx: ctx) {
+                if s.piles, d == Depth.middle.rawValue, p.lands, p.vy > 0, let (pile, col) = hitTest(p, ctx: ctx), p.skipWindow == 0 || pile.windowID != p.skipWindow {
                     if !(pile.windowID != -1 && s.keepWindowsClear) {
                         land(p, on: pile, column: col, ctx: ctx)
                     } else {
@@ -917,14 +919,18 @@ final class SnowScene {
         while i < pile.heights.count {
             let pair = pile.heights[i] + (i + 1 < pile.heights.count ? pile.heights[i + 1] : 0)
             let amount = fraction * pair
-            if amount >= 0.4 {
+            if amount >= 0.4 || fraction >= 1 {
                 let n = min(3, Int(amount / 3) + 1)
                 for _ in 0..<n {
                     let x = Double(i) * 4 + pile.originX + rng.unit() * 8
                     var p = makeParticle(x: x, y: pile.surfaceY(at: x) - rng.unit() * pile.heights[i] - 1, depth: 1, ctx: context(Settings.shared))
-                    p.vx = rng.range(-40, 80) + Double(fling.dx) * rng.range(0.55, 0.4)
-                    p.vy = Double(fling.dy) * rng.range(0.3, 0.1) - rng.range(24, 106)
-                    p.radius = rng.range(1.6, 1.4); p.alpha = 1
+                    // A puff, not a sheet: the window's speed carries the snow only partly and
+                    // each bit gets its own direction, so it scatters and drifts down.
+                    let carry = max(-240, min(240, Double(fling.dx)))
+                    p.vx = rng.range(-55, 110) + carry * rng.range(0.15, 0.45)
+                    p.vy = Double(fling.dy) * rng.range(0.2, 0.3) - rng.range(10, 80)
+                    p.radius = rng.range(1.2, 1.6); p.alpha = rng.range(0.75, 0.25)
+                    if pile.windowID > 0 { p.skipWindow = pile.windowID }
                     p.thrown = true; p.fromSky = false; p.lands = true
                     append(p, depth: 1)
                 }
@@ -933,9 +939,17 @@ final class SnowScene {
             }
             i += 2
         }
+        // What's left after a hard shake is a few scattered crumbs, never a thin even band.
+        if fraction >= 0.4 {
+            for j in pile.heights.indices where pile.heights[j] < 0.9 { pile.heights[j] = 0 }
+            pile.settled.removeAll()
+        }
     }
 
     // MARK: Surfaces
+
+    /// Which way each window last moved (−1, 0, 1) and when, to tell a shake from a drag.
+    private var windowMotion: [Int: (dir: Int, time: Double)] = [:]
 
     private func syncSurfaces(windows: [SeenWindow], dockRect rect: CGRect?, settings s: Settings) {
         dockRect = rect
@@ -965,6 +979,18 @@ final class SnowScene {
                         let dx = Double(f.minX - old.minX), dy = Double(f.minY - old.minY)
                         wp.pile.originX += dx; wp.pile.windowMinX += dx; wp.pile.windowMaxX += dx; wp.pile.edgeY += dy
                         leaves.carry(windowID: w.number, dx: dx, dy: dy); sakura.carry(windowID: w.number, dx: dx, dy: dy)
+                        // A shake: the window turns back sharply. Each sharp turn throws off most
+                        // of the snow (a few shakes clear it); a steady drag keeps it.
+                        let speed = abs(dx) / snapshotGap
+                        let dir = speed > 160 ? (dx > 0 ? 1 : -1) : 0
+                        if dir != 0 {
+                            let last = windowMotion[w.number]
+                            if let last, last.dir == -dir, time - last.time < 0.4 {
+                                shake(wp.pile, fraction: min(0.85, 0.45 + speed / 2000), fling: CGVector(dx: dx * 4, dy: -40))
+                                leaves.release(windowID: w.number, fling: dx * 4); sakura.release(windowID: w.number, fling: dx * 4)
+                            }
+                            windowMotion[w.number] = (dir, time)
+                        }
                     } else if moved < 2 {
                         // Resized: the snow beyond the new ends slides off.
                         let p = makeWindowPile(w)
@@ -993,7 +1019,7 @@ final class SnowScene {
         for (num, wp) in windowPiles where !seen.contains(num) {
             shake(wp.pile, fraction: 1, fling: .zero)
             leaves.release(windowID: num, fling: 0); sakura.release(windowID: num, fling: 0)
-            windowPiles[num] = nil
+            windowPiles[num] = nil; windowMotion[num] = nil
         }
 
         // Visible spans: a window top shows where no window in front covers it; the bottom of
@@ -1008,6 +1034,9 @@ final class SnowScene {
         ground.spans = groundSpans
         refreshPileList()
     }
+
+    /// For tests: the deepest snow on a window's top.
+    func windowPileMax(_ number: Int) -> Double { windowPiles[number]?.pile.heights.max() ?? 0 }
 
     private func makeWindowPile(_ w: SeenWindow) -> Pile {
         Pile(windowID: w.number, minX: Double(w.frame.minX), maxX: Double(w.frame.maxX), edgeY: Double(w.frame.minY),
@@ -1059,7 +1088,7 @@ final class SnowScene {
                 guard a > 0.01 else { continue }
                 let size = p.radius * Self.spriteScale[d] * sizeK
                 var streak = SIMD2<Float>.zero
-                if blizzard {
+                if blizzard && p.fromSky {
                     // Each flake its own brightness; fast ones become motion streaks.
                     let f = (p.swingFreq * 137.3).truncatingRemainder(dividingBy: 1)
                     a *= f * 0.55 + 0.45
@@ -1140,10 +1169,12 @@ final class SnowScene {
                 shadowStrip.append(PileVertex(color: Self.shadow * sa, position: SIMD2(c.x, c.base)))
                 shadowStrip.append(PileVertex(color: .zero, position: SIMD2(c.x, c.base + 3.5)))
                 let deep = Float(min(c.h / 9, 1))
-                body.append(PileVertex(color: Self.snowTop, position: SIMD2(c.x, top)))
-                body.append(PileVertex(color: Self.snowTop + (Self.snowDeep - Self.snowTop) * deep, position: SIMD2(c.x, c.base + 0.5)))
+                // Thin snow is a soft, half-see-through dusting, not a crisp white line.
+                let thin = Float(min(c.h / 1.6, 1))
+                body.append(PileVertex(color: Self.snowTop * thin, position: SIMD2(c.x, top)))
+                body.append(PileVertex(color: (Self.snowTop + (Self.snowDeep - Self.snowTop) * deep) * thin, position: SIMD2(c.x, c.base + 0.5)))
                 edge.append(PileVertex(color: .zero, position: SIMD2(c.x, top - 1.1)))
-                edge.append(PileVertex(color: Self.snowTop, position: SIMD2(c.x, top)))
+                edge.append(PileVertex(color: Self.snowTop * thin, position: SIMD2(c.x, top)))
             }
             emit(shadowStrip); emit(body); emit(edge)
             cols.removeAll()
@@ -1165,3 +1196,4 @@ final class SnowScene {
                     level: Float(fogLevel), surge: surge, topInset: Float(topInset))
     }
 }
+

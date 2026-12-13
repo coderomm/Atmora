@@ -38,6 +38,7 @@ final class WindowTracker {
     var pollTime: CFTimeInterval { lock.lock(); defer { lock.unlock() }; return _pollTime }
     private var lastPoll: CFTimeInterval = 0
     private var polling = false
+    private var lastMove: CFTimeInterval = 0   // main thread
     private var lastDockRead: CFTimeInterval = 0
     private var dockSnapshot: [CGDirectDisplayID: CGRect] = [:]   // background queue only
     private let queue = DispatchQueue(label: "atmora.windows", qos: .userInitiated)
@@ -47,7 +48,9 @@ final class WindowTracker {
     var windows: [SeenWindow] { lock.lock(); defer { lock.unlock() }; return _windows }
 
     func pollIfNeeded(now: CFTimeInterval) {
-        guard now - lastPoll > 0.1, !polling else { return }
+        // Every frame while a window is moving (its snow follows smoothly), ten times a second otherwise.
+        let interval = now - lastMove < 1.5 ? 1.0 / 60 : 0.1
+        guard now - lastPoll > interval, !polling else { return }
         lastPoll = now
         polling = true
         // Screen geometry is read here (main thread, cheap); the Dock and window-server calls,
@@ -63,8 +66,11 @@ final class WindowTracker {
             self.dockSnapshot = docks
             if !self.dockOnScreen { docks = [:] }
             let t = CACurrentMediaTime()
-            self.lock.lock(); self._windows = list; self._dock = docks; self._pollTime = t; self.lock.unlock()
-            DispatchQueue.main.async { self.polling = false }
+            self.lock.lock()
+            let moved = list.map(\.frame) != self._windows.map(\.frame)
+            self._windows = list; self._dock = docks; self._pollTime = t
+            self.lock.unlock()
+            DispatchQueue.main.async { self.polling = false; if moved { self.lastMove = now } }
         }
     }
 

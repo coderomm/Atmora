@@ -22,12 +22,28 @@ enum Snapshot {
 
         let size = CGSize(width: 1470, height: 956)
         let scene = SnowScene(size: size, topInset: 33)
-        let window = CGRect(x: 380, y: 330, width: 700, height: 420)
+        // --shake: a small window, shaken back and forth after the snow has built up.
+        var window = args.contains("--shake") ? CGRect(x: 560, y: 380, width: 340, height: 220) : CGRect(x: 380, y: 330, width: 700, height: 420)
         let dock = CGRect(x: 69, y: 874, width: 1331, height: 82)
         let steps = Int(seconds * 60)
         for k in 0..<steps {
             scene.update(dt: 1.0 / 60, windows: [SeenWindow(number: 1, frame: window)], windowsTime: Double(k / 6) * 0.1,
                          dockRect: dock, mouse: nil, settings: s)
+        }
+
+        if args.contains("--shake") {
+            func arg(_ name: String, _ d: Double) -> Double { args.firstIndex(of: name).flatMap { $0 + 1 < args.count ? Double(args[$0 + 1]) : nil } ?? d }
+            let amp = arg("--amp", 45), hz = arg("--hz", 3.5), shakeFor = arg("--for", 0.9), after = arg("--after", 0.25)
+            var clock = Double(steps) / 60
+            let x0 = window.minX
+            print(String(format: "before: pile %.1f pt deep at most", scene.windowPileMax(1)))
+            for k in 0..<Int((shakeFor + after) * 60) {
+                clock += 1.0 / 60
+                let t = Double(k) / 60
+                if t < shakeFor { window.origin.x = x0 + CGFloat(amp * sin(2 * .pi * hz * t)) } else { window.origin.x = x0 }
+                scene.update(dt: 1.0 / 60, windows: [SeenWindow(number: 1, frame: window)], windowsTime: clock, dockRect: dock, mouse: nil, settings: s)
+            }
+            print(String(format: "after: pile %.1f pt deep at most", scene.windowPileMax(1)))
         }
 
         // Optional: a slow sweep through the snow on the window top (checks pushing).
