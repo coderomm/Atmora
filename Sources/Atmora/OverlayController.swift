@@ -74,6 +74,13 @@ final class OverlayController {
                 self?.refresh()
             }
         }
+        // Switching Spaces or apps (in and out of full screen): check at once.
+        for name in [NSWorkspace.activeSpaceDidChangeNotification, NSWorkspace.didActivateApplicationNotification] {
+            ws.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                WindowTracker.shared.pollNow()
+                self?.refresh()
+            }
+        }
         let dnc = DistributedNotificationCenter.default()
         dnc.addObserver(forName: .init("com.apple.screensaver.didstart"), object: nil, queue: .main) { [weak self] _ in
             self?.asleep = true; self?.refresh()
@@ -85,8 +92,8 @@ final class OverlayController {
         s.objectWillChange.receive(on: RunLoop.main).sink { [weak self] _ in
             DispatchQueue.main.async { self?.settingsChanged() }
         }.store(in: &bag)
-        // Full screen, power: checked twice a second.
-        timer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in self?.refresh() }
+        // Full screen, power: checked four times a second (and at once on a Space or app switch).
+        timer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in self?.refresh() }
         saveTimer = Timer.scheduledTimer(withTimeInterval: 10, repeats: true) { [weak self] _ in self?.saveSnowmen() }
         santaTimer = Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { [weak self] _ in self?.santaSchedule() }
     }
@@ -237,14 +244,35 @@ final class OverlayController {
 
     func auroraSurge() { for w in screens { w.snowView.scene.auroraSurge() } }
 
+    /// Screens hidden for a full-screen app, and since when full screen has been gone there.
+    /// Hiding is immediate; showing again waits until it has stayed gone for `showDelay`, so the
+    /// in-between moments of a switch between full-screen apps never flash the weather.
+    private var heldForFullScreen: Set<CGDirectDisplayID> = []
+    private var clearSince: [CGDirectDisplayID: CFTimeInterval] = [:]
+    private let showDelay: CFTimeInterval = 0.6
+
     func refresh() {
         let s = Settings.shared
+        let now = CACurrentMediaTime()
         let saving = PowerMonitor.shouldSaveEnergy
         // Paused views don't poll, so full screen is checked here too.
         WindowTracker.shared.pollIfNeeded(now: CACurrentMediaTime())
         for w in screens {
             guard let screen = NSScreen.screens.first(where: { $0.displayID == w.id }) else { continue }
-            let fullScreen = s.hideOverFullScreen && WindowTracker.shared.isFullScreen(on: screen)
+            var fullScreen = s.hideOverFullScreen && WindowTracker.shared.isFullScreen(on: screen)
+            if fullScreen {
+                heldForFullScreen.insert(w.id); clearSince[w.id] = nil
+            } else if heldForFullScreen.contains(w.id) {
+                let since = clearSince[w.id] ?? now
+                clearSince[w.id] = since
+                if now - since < showDelay {
+                    fullScreen = true   // still settling: stay hidden
+                    let wait = showDelay - (now - since) + 0.02
+                    DispatchQueue.main.asyncAfter(deadline: .now() + wait) { [weak self] in self?.refresh() }
+                } else {
+                    heldForFullScreen.remove(w.id); clearSince[w.id] = nil
+                }
+            }
             // "Paste the key from your purchase email and the snow begins."
             let licensed = MainActor.assumeIsolated { LicenceManager.shared.licensed }
             let show = s.enabled && licensed && !asleep && !fullScreen
@@ -256,7 +284,14 @@ final class OverlayController {
             let fog = show && (s.effect == .blizzard || s.effect == .aurora || s.effect == .rain || s.effect == .fireworks || s.effect == .starfall
                                 || w.snowView.scene.aurora.isVisible || w.snowView.scene.rain.isActive)
             w.backdropView.isPaused = !fog
-            if show { w.snow.orderFrontRegardless() } else { w.snow.orderOut(nil) }
+            if show {
+                if !w.snow.isVisible {
+                    // Back after full screen (or switched on): fade in rather than pop on.
+                    w.snow.alphaValue = 0
+                    w.snow.orderFrontRegardless()
+                    NSAnimationContext.runAnimationGroup { ctx in ctx.duration = 0.35; w.snow.animator().alphaValue = 1 }
+                } else { w.snow.orderFrontRegardless() }
+            } else { w.snow.orderOut(nil); w.snow.alphaValue = 1 }
             if fog { w.backdrop.orderFrontRegardless() } else { w.backdrop.orderOut(nil) }
         }
     }

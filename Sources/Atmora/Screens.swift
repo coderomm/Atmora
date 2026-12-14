@@ -49,6 +49,14 @@ final class WindowTracker {
     /// All normal (layer 0) windows of other apps, front to back, global CG coordinates.
     var windows: [SeenWindow] { lock.lock(); defer { lock.unlock() }; return _windows }
 
+    /// Reads the windows right now, on the calling (main) thread: used when the Space or the
+    /// active app changes, so full screen is seen at once rather than on the next poll.
+    func pollNow() {
+        let list = queue.sync { readWindows() }   // on the tracker's queue, like every read
+        let t = CACurrentMediaTime()
+        lock.lock(); _windows = list; _pollTime = t; lock.unlock()
+    }
+
     func pollIfNeeded(now: CFTimeInterval) {
         // Every frame while a window is moving (its snow follows smoothly), ten times a second otherwise.
         let interval = now - lastMove < 1.5 ? 1.0 / 60 : 0.1
