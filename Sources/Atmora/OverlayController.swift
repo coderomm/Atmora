@@ -48,8 +48,10 @@ final class OverlayController {
     private var asleep = false
     private var timer: Timer?
 
-    /// Above the Dock and the menu bar (so the weather reaches the top of the screen), below menus.
-    private let snowLevel = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.mainMenuWindow)) + 1)
+    /// Above the Dock, below the menu bar and menus. Keep it below the menu bar: macOS shows
+    /// windows at the menu bar's level and above on full-screen Spaces too. The menu bar is
+    /// see-through, and the weather starts at the top edge, so it still shows behind it.
+    private let snowLevel = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.dockWindow)) + 1)
     /// Over the wallpaper, behind desktop icons and windows.
     private let backdropLevel = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopWindow)) + 1)
 

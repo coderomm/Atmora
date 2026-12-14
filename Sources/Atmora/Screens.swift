@@ -8,6 +8,8 @@ import CoreGraphics
 struct SeenWindow {
     let number: Int
     let frame: CGRect
+    /// The app that owns it (to treat all of one app's windows together).
+    var pid: Int32 = 0
 }
 
 extension NSScreen {
@@ -91,7 +93,7 @@ final class WindowTracker {
                   let num = info[kCGWindowNumber as String] as? Int else { continue }
             let r = CGRect(x: b["X"] ?? 0, y: b["Y"] ?? 0, width: b["Width"] ?? 0, height: b["Height"] ?? 0)
             guard r.width > 60, r.height > 40 else { continue }
-            out.append(SeenWindow(number: num, frame: r))
+            out.append(SeenWindow(number: num, frame: r, pid: info[kCGWindowOwnerPID as String] as? Int32 ?? 0))
         }
         return out
     }
@@ -104,18 +106,32 @@ final class WindowTracker {
         let s = screen.cgFrame
         return windows.compactMap { w in
             guard w.frame.intersects(s) else { return nil }
-            return SeenWindow(number: w.number, frame: w.frame.offsetBy(dx: -s.minX, dy: -s.minY))
+            return SeenWindow(number: w.number, frame: w.frame.offsetBy(dx: -s.minX, dy: -s.minY), pid: w.pid)
         }
     }
 
-    /// Whether an app is full screen on `screen` (its frontmost window covers the display).
+    /// Whether an app is full screen on `screen`: the windows of the front app together cover
+    /// the display (below the menu bar or notch strip). In full screen an app is often several
+    /// windows (Chrome: tab strip, toolbar and page are separate), so no single one covers it.
     func isFullScreen(on screen: NSScreen) -> Bool {
         let s = screen.cgFrame
-        guard let front = windows.first(where: { $0.frame.intersects(s) }) else { return false }
-        // True full screen, or an app filling the screen below the menu bar (some apps make
-        // their own full screen and hide the Dock).
-        let belowMenuBar = CGRect(x: s.minX, y: s.minY + screen.topInset, width: s.width, height: s.height - screen.topInset)
-        return front.frame.insetBy(dx: -2, dy: -2).contains(belowMenuBar)
+        let onScreen = windows.filter { $0.frame.intersects(s) }
+        guard let frontApp = onScreen.first?.pid else { return false }
+        let mine = onScreen.filter { $0.pid == frontApp }.map { $0.frame.insetBy(dx: -2, dy: -2) }
+        // On a Mac with a notch, a full-screen app starts below the notch strip (the menu bar
+        // is hidden then, and topInset is 0), so allow for the strip as well.
+        let band = max(screen.topInset, screen.safeAreaInsets.top)
+        let area = CGRect(x: s.minX, y: s.minY + band, width: s.width, height: s.height - band)
+        // Covered if every point of a fine grid over the area lies in one of the app's windows.
+        let steps = 24
+        for iy in 0...steps {
+            for ix in 0...steps {
+                let p = CGPoint(x: area.minX + 1 + (area.width - 2) * CGFloat(ix) / CGFloat(steps),
+                                y: area.minY + 1 + (area.height - 2) * CGFloat(iy) / CGFloat(steps))
+                if !mine.contains(where: { $0.contains(p) }) { return false }
+            }
+        }
+        return true
     }
 }
 

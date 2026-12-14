@@ -161,6 +161,9 @@ final class Pile {
 final class SnowScene {
     private(set) var size: CGSize
     var topInset: CGFloat
+    /// The menu bar's height. The weather starts above it (topInset is 0), but windows whose
+    /// top is just under the menu bar get no snow cap, which would poke up into the menu bar.
+    var menuBarHeight: CGFloat = 0
     private var rng = SplitMix64(state: UInt64.random(in: 0...UInt64.max))
     private var layers: [[Particle]] = [[], [], []]
     private let caps = [1400, 2600, 120]
@@ -967,7 +970,7 @@ final class SnowScene {
 
         var seen = Set<Int>()
         for w in windows {
-            guard w.frame.minY > topInset + 4, w.frame.minY < size.height - 20 else { continue }
+            guard w.frame.minY > max(topInset, menuBarHeight) + 4, w.frame.minY < size.height - 20 else { continue }
             seen.insert(w.number)
             let f = w.frame
             if let wp = windowPiles[w.number] {

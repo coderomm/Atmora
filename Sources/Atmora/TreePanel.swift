@@ -75,7 +75,7 @@ final class TreePanelController {
         let p = NSPanel(contentRect: NSRect(x: screenPoint.x + 20, y: screenPoint.y - size.height / 2, width: size.width, height: size.height),
                         styleMask: [.titled, .closable, .utilityWindow, .nonactivatingPanel], backing: .buffered, defer: false)
         p.title = "Christmas tree"
-        p.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.mainMenuWindow)) + 2)
+        p.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.dockWindow)) + 2)
         p.contentView = host
         p.isReleasedWhenClosed = false
         if let screen = NSScreen.screens.first(where: { $0.frame.contains(screenPoint) }) {
