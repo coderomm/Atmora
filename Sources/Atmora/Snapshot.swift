@@ -46,6 +46,18 @@ enum Snapshot {
             print(String(format: "after: pile %.1f pt deep at most", scene.windowPileMax(1)))
         }
 
+        // --grow: the window jumps to fill the screen (going full screen); times that frame.
+        if args.contains("--grow") {
+            var clock = Double(steps) / 60
+            for (label, f) in [("grow", CGRect(x: 0, y: 33, width: size.width, height: size.height - 33)), ("next", CGRect(x: 0, y: 33, width: size.width, height: size.height - 33))] {
+                clock += 1.0 / 60
+                let t0 = CACurrentMediaTime()
+                scene.update(dt: 1.0 / 60, windows: [SeenWindow(number: 1, frame: f)], windowsTime: clock, dockRect: dock, mouse: nil, settings: s)
+                print(String(format: "%@ frame: %.1f ms", label, (CACurrentMediaTime() - t0) * 1000))
+            }
+            window = CGRect(x: 0, y: 33, width: size.width, height: size.height - 33)
+        }
+
         // Optional: a slow sweep through the snow on the window top (checks pushing).
         if args.contains("--sweep") {
             for k in 0..<240 {

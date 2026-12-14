@@ -361,6 +361,13 @@ final class SnowView: MTKView, MTKViewDelegate {
         var t0 = CACurrentMediaTime()
         tracker.pollIfNeeded(now: now)
         stage("poll", &t0)
+        // Going full screen: hide now, before asking for a drawable. While macOS animates into
+        // full screen, a drawable can take a few hundred milliseconds to arrive, and waiting
+        // for one would leave the last frame (trees, snow) frozen over the app until then.
+        if s.hideOverFullScreen && tracker.isFullScreen(on: screen) {
+            DispatchQueue.main.async { OverlayController.shared.refresh() }
+            return
+        }
         scene.resize(to: bounds.size, topInset: 0)   // the weather covers the menu bar too
         scene.menuBarHeight = screen.topInset
 
